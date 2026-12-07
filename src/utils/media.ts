@@ -1,15 +1,14 @@
 import type { ImageMetadata } from 'astro';
 
 const assetModules = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/**/*.{jpg,jpeg,png,webp}',
-  { eager: true }
+  '/src/assets/**/*.{jpg,jpeg,png,webp}'
 );
 
 /**
  * Resolves any project image path (e.g. "/assets/aistudio/foo.jpg" or "/src/assets/images/bar.jpg")
- * into its Vite-bundled ImageMetadata so Astro's <Image /> can serve responsive WebP files.
+ * dynamically on demand so only actively rendered images are bundled into dist/_astro/.
  */
-export function resolveOptimizedImage(assetPath: string): ImageMetadata | null {
+export async function resolveOptimizedImage(assetPath: string): Promise<ImageMetadata | null> {
   if (!assetPath || assetPath.toLowerCase().endsWith('.gif')) {
     return null;
   }
@@ -17,12 +16,16 @@ export function resolveOptimizedImage(assetPath: string): ImageMetadata | null {
   let lookupKey = assetPath;
   if (assetPath.startsWith('/assets/aistudio/')) {
     lookupKey = assetPath.replace('/assets/aistudio/', '/src/assets/aistudio/');
+  } else if (assetPath.startsWith('/assets/media/')) {
+    lookupKey = assetPath.replace('/assets/media/', '/src/assets/aistudio/');
   } else if (!assetPath.startsWith('/src/assets/')) {
     lookupKey = `/src/assets/${assetPath.replace(/^\/+/, '')}`;
   }
 
-  const mod = assetModules[lookupKey];
-  return mod ? mod.default : null;
+  const loader = assetModules[lookupKey];
+  if (!loader) return null;
+  const mod = await loader();
+  return mod.default;
 }
 
 export const STUDIO_MEDIA = {

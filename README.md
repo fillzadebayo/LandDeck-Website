@@ -77,7 +77,13 @@ npm run build
 npm run preview
 ```
 
-Static production output is written to `dist/`, including `/sitemap-index.xml`, `/robots.txt`, pre-rendered HTML routes, and responsive `.webp` image assets under `dist/_astro/`.
+Static production output is written to `dist/`, including `/sitemap-index.xml`, `/robots.txt`, `/CNAME`, `/.nojekyll`, pre-rendered HTML routes, and responsive `.webp` image assets under `dist/_astro/`.
+
+## Deploying to GitHub Pages & Custom Domain (`withlanddeck.com`)
+
+1. Push to the `main` branch — `.github/workflows/deploy.yml` runs `npm ci`, `npm run lint`, and `npm run build`, then publishes `./dist` via GitHub Actions (`actions/deploy-pages@v4`).
+2. In GitHub **Settings -> Pages**, set **Source** to **GitHub Actions**.
+3. `public/CNAME` is set to `withlanddeck.com`. Configure DNS records at your registrar (`A` records pointing to GitHub Pages IPs `185.199.108–111.153` or `CNAME` for `www`), then enable **Enforce HTTPS** in GitHub Pages settings.
 
 ## Maintaining Content
 

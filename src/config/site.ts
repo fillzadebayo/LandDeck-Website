@@ -33,6 +33,8 @@ export const SITE_CONFIG = {
   },
   heroBgImage: '/assets/aistudio/LandDeck_438ac45f.jpg',
   ctaBgImage: '/assets/aistudio/Group_2_copy_594b5efb.jpg',
+  logo: '/assets/aistudio/LandDeck_Logo_035bda1d.png',
+  favicon: '/assets/aistudio/LandDeck_Favicon2_16b6ce6f.png',
 } as const;
 
 export const NAV_LINKS: NavLink[] = [

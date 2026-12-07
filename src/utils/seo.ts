@@ -20,13 +20,14 @@ export function buildAbsoluteAssetUrl(assetPath: string, site?: URL): string {
   return `${base}${normalized}`;
 }
 
-export function buildOrganizationSchema(site?: URL) {
+export function buildOrganizationSchema(site?: URL, logoPath: string = SITE_CONFIG.logo) {
   const origin = site ? site.toString().replace(/\/$/, '') : SITE_CONFIG.url;
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: SITE_CONFIG.name,
     url: origin,
+    logo: buildAbsoluteAssetUrl(logoPath, site),
     description: SITE_CONFIG.defaultDescription,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phone,

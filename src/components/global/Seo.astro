@@ -1,5 +1,9 @@
 ---
+import { getImage } from 'astro:assets';
+import inter300Woff2 from '@fontsource/inter/files/inter-latin-300-normal.woff2?url';
+import inter600Woff2 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 import { SITE_CONFIG } from '../../config/site';
+import { resolveOptimizedImage } from '../../utils/media';
 import {
   buildAbsoluteAssetUrl,
   buildCanonicalUrl,
@@ -29,12 +33,42 @@ const {
 } = Astro.props;
 
 const canonicalUrl = buildCanonicalUrl(canonicalPath, Astro.site);
-const ogImageUrl = buildAbsoluteAssetUrl(ogImage, Astro.site);
-const allSchemas = [buildOrganizationSchema(Astro.site), ...schemas];
+
+let resolvedOgPath = ogImage;
+const ogMeta = await resolveOptimizedImage(ogImage);
+if (ogMeta) {
+  const ogResult = await getImage({
+    src: ogMeta,
+    width: 1200,
+    format: 'jpeg',
+    quality: 82,
+  });
+  resolvedOgPath = ogResult.src;
+}
+
+let resolvedLogoPath: string = SITE_CONFIG.logo;
+const logoMeta = await resolveOptimizedImage(SITE_CONFIG.logo);
+if (logoMeta) {
+  const logoResult = await getImage({
+    src: logoMeta,
+    width: 480,
+    format: 'png',
+  });
+  resolvedLogoPath = logoResult.src;
+}
+
+const ogImageUrl = buildAbsoluteAssetUrl(resolvedOgPath, Astro.site);
+const allSchemas = [buildOrganizationSchema(Astro.site, resolvedLogoPath), ...schemas];
 ---
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2E1B4E" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href={SITE_CONFIG.favicon} />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href={inter300Woff2} />
+<link rel="preload" as="font" type="font/woff2" crossorigin href={inter600Woff2} />
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />

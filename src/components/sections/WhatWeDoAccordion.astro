@@ -34,9 +34,6 @@ import OptimizedMedia from '../ui/OptimizedMedia.astro';
             <div
               data-accordion-card
               data-active={isActive ? 'true' : 'false'}
-              tabindex="0"
-              role="button"
-              aria-expanded={isActive ? 'true' : 'false'}
               class={`group relative overflow-hidden rounded-[var(--radius-card)] cursor-pointer transition-[flex-grow] duration-[var(--duration-slow)] ease-out ${
                 isActive
                   ? 'h-[360px] lg:h-full lg:flex-[3.4]'
@@ -46,7 +43,7 @@ import OptimizedMedia from '../ui/OptimizedMedia.astro';
               <OptimizedMedia
                 src={service.imageSrc}
                 alt={service.imageAlt}
-                widths={[600, 1100]}
+                widths={[480, 880]}
                 sizes="(max-width: 1024px) 100vw, 680px"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[var(--duration-media)] group-hover:scale-[1.03]"
               />
@@ -62,7 +59,14 @@ import OptimizedMedia from '../ui/OptimizedMedia.astro';
 
               <div class="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-white">
                 <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[var(--tracking-display)] text-white leading-tight">
-                  {service.title}
+                  <button
+                    type="button"
+                    data-accordion-trigger
+                    aria-expanded={isActive ? 'true' : 'false'}
+                    class="text-left focus:outline-none focus-visible:underline decoration-white/80 underline-offset-4 cursor-pointer"
+                  >
+                    {service.title}
+                  </button>
                 </h3>
 
                 <div class="space-y-4">
@@ -110,8 +114,10 @@ import OptimizedMedia from '../ui/OptimizedMedia.astro';
     const activateCard = (activeCard: HTMLElement) => {
       cards.forEach((card) => {
         const isTarget = card === activeCard;
-        card.setAttribute('aria-expanded', String(isTarget));
         card.dataset.active = String(isTarget);
+
+        const trigger = card.querySelector<HTMLButtonElement>('[data-accordion-trigger]');
+        trigger?.setAttribute('aria-expanded', String(isTarget));
 
         card.classList.toggle('h-[360px]', isTarget);
         card.classList.toggle('lg:flex-[3.4]', isTarget);
@@ -136,17 +142,12 @@ import OptimizedMedia from '../ui/OptimizedMedia.astro';
     };
 
     cards.forEach((card) => {
+      const trigger = card.querySelector<HTMLButtonElement>('[data-accordion-trigger]');
       card.addEventListener('mouseenter', () => activateCard(card));
-      card.addEventListener('focus', () => activateCard(card));
+      trigger?.addEventListener('focus', () => activateCard(card));
       card.addEventListener('click', (e) => {
         if ((e.target as HTMLElement | null)?.closest('[data-accordion-link]')) return;
         activateCard(card);
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activateCard(card);
-        }
       });
     });
   }

@@ -2,7 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OptimizedMedia from '../components/ui/OptimizedMedia.astro';
 import BottomCta from '../components/global/BottomCta.astro';
-import { PARTNER_ORGANISATIONS, VALUES_DATA } from '../data/about';
+import {
+  CLARITY_QUESTIONS,
+  PARTNER_ORGANISATIONS,
+  VALUES_DATA,
+} from '../data/about';
 import { STUDIO_MEDIA } from '../utils/media';
 import { buildBreadcrumbSchema } from '../utils/seo';
 
@@ -19,67 +23,38 @@ const schemas = [
 
 <BaseLayout
   title="About LandDeck — Founded by Tope Adebayo | Abuja & Global"
-  description="LandDeck is a visual communication studio built for organisations that move policy, protect lives, and change systems. Meet founder Tope Adebayo and our partner network."
+  description="LandDeck is a visual communication studio built for organisations that move policy, protect lives, and change systems. Discover our philosophy, story, and partner network."
   canonicalPath="/about"
   ogImage={STUDIO_MEDIA.collaboration}
   schemas={schemas}
 >
   {/* Page Intro */}
-  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 border-b border-[var(--color-border-hairline)]">
-    <div class="container-site space-y-5">
-      <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">About LandDeck</p>
-      <h1
-        class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)] max-w-4xl"
-        style="text-wrap: balance;"
-      >
-        We believe the most important work in the world deserves to be seen.
-      </h1>
-      <p class="body-copy leading-relaxed max-w-2xl">
-        LandDeck is a design studio built for organisations that move policy, protect lives,
-        and change systems. We make their work visible.
-      </p>
-    </div>
-  </section>
-
-  {/* Our Story */}
-  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
-    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="space-y-2">
-          <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Why We Exist</p>
-          <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
-            Our Story
-          </h2>
-        </div>
-
-        <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
-          <p>
-            LandDeck started with a simple observation: the organisations doing the most
-            important work in the world were often communicating it the worst. Not because they
-            lacked ideas or evidence — but because they lacked the design thinking and visual
-            communication expertise to make those ideas land.
-          </p>
-          <p>
-            Over seven years of working with energy policy bodies, mental health NGOs,
-            international development organisations, UN agencies, and US foundations, we
-            refined a single capability: taking complex, data-heavy, time-sensitive work and
-            making it as important to look at as it is to know.
-          </p>
-          <p>
-            Today, LandDeck works with organisations across Africa, Europe, and North America —
-            from Abuja to the United Nations — on the reports, decks, and visuals that represent
-            their work to the world.
-          </p>
-        </div>
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="eyebrow-label">About LandDeck</p>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          We believe impact is a product of influence — and influence begins with a story.
+        </h1>
+        <p class="body-copy leading-relaxed max-w-2xl">
+          LandDeck is a strategic visual communication studio built for organisations and teams
+          with meaningful ideas. We transform complex information into clear stories that earn
+          trust, sharpen understanding, and move people to act.
+        </p>
       </div>
 
-      <div class="lg:col-span-6">
-        <div class="h-full min-h-[320px] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+      <div class="lg:col-span-5">
+        <div class="aspect-[16/10] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
           <OptimizedMedia
-            src={STUDIO_MEDIA.collaboration}
-            alt="Design and strategy collaboration at LandDeck studio"
-            widths={[640, 1200]}
-            sizes="(max-width: 1024px) 100vw, 600px"
+            src={STUDIO_MEDIA.reportCraft}
+            alt="Editorial impact report craft and visual hierarchy at LandDeck"
+            eager={true}
+            highPriority={true}
+            widths={[480, 840]}
+            sizes="(max-width: 1024px) 100vw, 520px"
             class="w-full h-full object-cover"
           />
         </div>
@@ -87,11 +62,202 @@ const schemas = [
     </div>
   </section>
 
-  {/* Who We Are — Tope Adebayo */}
+  {/* Why We Built LandDeck — Our Story */}
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="space-y-2">
+          <p class="eyebrow-label">Why We Exist</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]">
+            Connecting what organisations do with why it matters.
+          </h2>
+        </div>
+
+        <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
+          <p>
+            An organisation can hold a breakthrough idea, build something genuinely meaningful, or
+            dedicate years to solving an urgent problem. Yet if people cannot quickly understand
+            what you are doing, why you are doing it, or why it should matter to them, that work
+            rarely reaches its full potential.
+          </p>
+          <p>
+            Whenever you ask people to support a cause, partner on a programme, back an
+            initiative, or believe in a long-term vision, you have to give them a reason to care.
+            You need to communicate your why, clarify the real-world value of what you are
+            building, and show them why they should be part of it. That is where storytelling
+            begins.
+          </p>
+          <p>
+            Over more than seven years of working in design and visual communication, we have come
+            to see design as far more than making documents look good. At its best, visual
+            communication makes complex ideas easier to grasp, turns dense evidence into
+            meaningful narratives, and connects what organisations do with why it matters.
+          </p>
+          <p>
+            That belief is why we built LandDeck: a studio where organisations and changemakers
+            can articulate their stories strategically, express their vision clearly, and connect
+            with the people who matter most to their goals. Through impact reports, policy briefs,
+            presentations, data visualisations, and communication systems, our goal is never just
+            polished aesthetics — it is helping vital work become understood, building influence
+            around important ideas, and creating greater room for impact.
+          </p>
+          <p>
+            We know design alone cannot guarantee impact. But when strong work is supported by
+            clear, intentional communication, it stands a far better chance of reaching the right
+            audiences, earning their trust, and inspiring action.
+          </p>
+          <p class="font-display text-lg sm:text-xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] pt-2">
+            Evolve your story. <span class="text-[var(--color-brand-secondary)]">Amplify your impact.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <div class="aspect-[4/3] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+          <OptimizedMedia
+            src={STUDIO_MEDIA.collaboration}
+            alt="Strategy and visual communication collaboration at LandDeck studio"
+            widths={[640, 1200]}
+            sizes="(max-width: 1024px) 100vw, 600px"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="aspect-[4/3] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+            <OptimizedMedia
+              src={STUDIO_MEDIA.pitchWorkshop}
+              alt="Story structure and presentation planning workshop"
+              widths={[480, 960]}
+              sizes="(max-width: 640px) 100vw, 300px"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="aspect-[4/3] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+            <OptimizedMedia
+              src={STUDIO_MEDIA.campaignShoot}
+              alt="Visual storytelling and campaign asset production"
+              widths={[480, 960]}
+              sizes="(max-width: 640px) 100vw, 300px"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Our Philosophy — Clarity Before Design */}
   <section class="bg-[var(--color-bg-primary)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="space-y-2">
+            <p class="eyebrow-label">Our Philosophy</p>
+            <h2
+              class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]"
+              style="text-wrap: balance;"
+            >
+              We don&apos;t think every organisation needs better design.
+            </h2>
+          </div>
+
+          <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
+            <p>
+              Some organisations need to think more carefully about what they are trying to
+              communicate before they start designing anything. It is easy to approach a report,
+              presentation, or infographic purely as a design problem: the brief comes in, the
+              content is assembled, and the next step is simply to make everything look good.
+            </p>
+            <p>
+              Yet the real challenge often begins long before a design file is opened. A report
+              holds too much information because nobody has decided what readers actually need to
+              take away. A presentation is packed with findings, yet the core argument is hard to
+              follow. An infographic looks polished, while the relationship between the numbers
+              remains unclear.
+            </p>
+            <p>
+              In those moments, better typography, nicer colours, and cleaner layouts can only do
+              so much.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="p-8 sm:p-10 bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] space-y-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-brand-secondary)]">
+              Four Questions Before Any Design Begins
+            </p>
+            <p class="text-[15px] font-light leading-relaxed text-[var(--color-brand-primary)]">
+              Good visual communication starts with understanding the story. Those answers should
+              shape every layout — never arrive as an afterthought:
+            </p>
+            <ol class="space-y-4 border-t border-[var(--color-border-hairline)] pt-5">
+              {
+                CLARITY_QUESTIONS.map((question, idx) => (
+                  <li class="flex items-start gap-4">
+                    <span class="font-mono text-xs font-medium text-[var(--color-brand-secondary)] pt-1 shrink-0">
+                      0{idx + 1}
+                    </span>
+                    <span class="font-display text-lg font-medium tracking-[-0.03em] text-[var(--color-brand-primary)] leading-snug">
+                      {question}
+                    </span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-4 border-t border-[var(--color-border-hairline)]">
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="aspect-[4/3] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
+            <OptimizedMedia
+              src={STUDIO_MEDIA.dataViz}
+              alt="Structured data visualisation system designed by LandDeck"
+              widths={[480, 960]}
+              sizes="(max-width: 640px) 100vw, 320px"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="aspect-[4/3] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
+            <OptimizedMedia
+              src={STUDIO_MEDIA.policyDeck}
+              alt="Policy deck hierarchy and legislative briefing system"
+              widths={[480, 960]}
+              sizes="(max-width: 640px) 100vw, 320px"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 body-copy leading-[var(--leading-relaxed)]">
+          <p>
+            Over seven years of working across research, advocacy, and corporate communications,
+            we have seen firsthand that design becomes far more meaningful when we understand the
+            thinking behind it.
+          </p>
+          <p>
+            Sometimes the most valuable thing a studio can do is not add another graphic element —
+            it is to help an organisation find clarity in what it already has. Because design
+            isn&apos;t just about making information look better. It is about helping information
+            make sense.
+          </p>
+          <p>
+            That distinction matters most when you are communicating research, policy, programme
+            outcomes, or work that stakeholders must genuinely understand before they can act on
+            it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Who Leads LandDeck — Tope Adebayo */}
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
     <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <div class="lg:col-span-5">
-        <div class="aspect-[3/4] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
+        <div class="aspect-[3/4] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
           <OptimizedMedia
             src={STUDIO_MEDIA.topePortrait}
             alt="Portrait of Tope Adebayo, Founder & Lead Designer at LandDeck"
@@ -104,7 +270,7 @@ const schemas = [
 
       <div class="lg:col-span-7 space-y-6">
         <div class="space-y-1.5">
-          <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Who We Are</p>
+          <p class="eyebrow-label">Leadership</p>
           <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
             Tope Adebayo
           </h2>
@@ -115,22 +281,23 @@ const schemas = [
 
         <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
           <p>
-            Tope Adebayo is a design engineer and visual communication specialist with a
-            background in Computer Science and Systems Analysis. He founded LandDeck after seven
-            years of working at the intersection of design, data, and policy — building visual
-            communication systems for some of Nigeria&apos;s most important institutions and
-            international development organisations.
+            LandDeck was founded by Tope Adebayo, a design engineer and visual communication
+            specialist with a background in Computer Science and Systems Analysis. After more than
+            seven years working at the intersection of design, data, and policy, he established
+            the studio to give mission-driven institutions the strategic communication systems their
+            work deserves.
           </p>
           <p>
-            He has designed impact reports, policy decks, and data visualisation systems for
-            UNICEF, All On, AfriLabs, the International Organisation for Migration, the National
-            Primary Health Care Development Agency of Nigeria, the Fund for Greater Hartford in
-            the United States, and dozens of other NGOs and development sector organisations.
+            Across Africa, Europe, and North America, our work spans impact reports, policy decks,
+            and data visualisation systems for UNICEF, All On, AfriLabs, the International
+            Organisation for Migration, the National Primary Health Care Development Agency of
+            Nigeria, the Fund for Greater Hartford in the United States, and dozens of NGOs and
+            development partners.
           </p>
           <p>
-            His work is driven by a belief that data without design is just noise — and that the
-            organisations doing the most important work in the world deserve to be understood at
-            first glance.
+            Everything we produce is anchored in one conviction: data without clear narrative is
+            just noise, and organisations solving real problems deserve to be understood at first
+            glance.
           </p>
         </div>
       </div>
@@ -138,10 +305,10 @@ const schemas = [
   </section>
 
   {/* Our Values */}
-  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
     <div class="container-site space-y-10">
       <div class="space-y-2">
-        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Our Values</p>
+        <p class="eyebrow-label">Our Values</p>
         <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
           Three principles behind every deliverable.
         </h2>
@@ -154,7 +321,7 @@ const schemas = [
               class={`p-8 space-y-3 border ${
                 idx === 1
                   ? 'bg-[var(--color-brand-primary)] text-white border-[var(--color-brand-primary)]'
-                  : 'bg-white text-[var(--color-brand-primary)] border-[var(--color-border-hairline)]'
+                  : 'bg-[var(--color-bg-surface)] text-[var(--color-brand-primary)] border-[var(--color-border-hairline)]'
               }`}
             >
               <p
@@ -179,11 +346,11 @@ const schemas = [
     </div>
   </section>
 
-  {/* Clients & Partners — 5-per-row Logo Grid */}
+  {/* Clients & Partners — 5-per-row Logo Grid Retaining Dark Purple */}
   <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24">
     <div class="container-site space-y-10">
       <div class="space-y-2">
-        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">
+        <p class="eyebrow-label">
           Clients &amp; Partners
         </p>
         <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
@@ -201,14 +368,14 @@ const schemas = [
                   alt={org.name}
                   widths={[200, 400]}
                   sizes="180px"
-                  class="max-h-9 w-auto object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-[var(--duration-base)]"
+                  class="max-h-9 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity duration-[var(--duration-base)]"
                 />
               ) : (
-                <span class="font-display text-sm font-semibold text-[#2E1B4E]/80 group-hover:text-[var(--color-brand-primary)] transition-colors">
+                <span class="font-display text-sm font-semibold text-[var(--color-brand-primary)]">
                   {org.name}
                 </span>
               )}
-              <span class="text-[11px] text-[var(--color-brand-primary)]">{org.sector}</span>
+              <span class="text-[11px] text-[var(--color-brand-secondary)]">{org.sector}</span>
             </div>
           ))
         }

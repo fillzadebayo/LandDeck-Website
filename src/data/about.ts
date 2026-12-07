@@ -63,3 +63,10 @@ export const VALUES_DATA: StudioValue[] = [
       "Numbers don't speak for themselves. We believe the job of design is to give them a voice — and make sure that voice is heard across a boardroom, a parliament, or a browser.",
   },
 ];
+
+export const CLARITY_QUESTIONS: string[] = [
+  'What are you trying to say?',
+  'Who needs to understand it?',
+  'What matters most to them?',
+  'What should they be able to see, understand, or do after engaging with the information?',
+];

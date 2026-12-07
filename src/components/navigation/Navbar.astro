@@ -1,5 +1,6 @@
 ---
 import { NAV_LINKS, SITE_CONFIG } from '../../config/site';
+import OptimizedMedia from '../ui/OptimizedMedia.astro';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -11,12 +12,22 @@ const isRouteActive = (linkPath: string) => {
 
 <header class="sticky top-0 z-[var(--z-header)] bg-white/95 backdrop-blur-sm border-b border-[var(--color-border-hairline)]">
   <div class="container-site h-[var(--header-height)] flex items-center justify-between gap-8">
-    {/* Zone 1: Single text element wordmark */}
+    {/* Zone 1: Brand logo */}
     <a
       href="/"
-      class="font-display text-xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] whitespace-nowrap shrink-0"
+      aria-label={`${SITE_CONFIG.name} — Home`}
+      class="inline-flex items-center shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] rounded-[var(--radius-button)]"
     >
-      {SITE_CONFIG.name}
+      <OptimizedMedia
+        src={SITE_CONFIG.logo}
+        alt={SITE_CONFIG.name}
+        eager={true}
+        widths={[196, 392]}
+        sizes="196px"
+        fallbackWidth={1203}
+        fallbackHeight={173}
+        class="h-6 sm:h-7 w-auto object-contain block"
+      />
     </a>
 
     {/* Zone 2: Clean single-line text navigation links */}

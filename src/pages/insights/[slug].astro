@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OptimizedMedia from '../../components/ui/OptimizedMedia.astro';
 import BottomCta from '../../components/global/BottomCta.astro';
+import { resolveOptimizedImage } from '../../utils/media';
 import { buildArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
@@ -23,6 +25,13 @@ export async function getStaticPaths() {
 const { article, relatedArticles } = Astro.props;
 const pathname = `/insights/${article.slug}`;
 
+let schemaImagePath = article.imageSrc;
+const articleMeta = await resolveOptimizedImage(article.imageSrc);
+if (articleMeta) {
+  const res = await getImage({ src: articleMeta, width: 1200, format: 'jpeg', quality: 82 });
+  schemaImagePath = res.src;
+}
+
 const schemas = [
   buildBreadcrumbSchema(
     [
@@ -37,7 +46,7 @@ const schemas = [
       title: article.title,
       description: article.excerpt,
       pathname,
-      image: article.imageSrc,
+      image: schemaImagePath,
       publishedDate: article.publishedDate,
       section: article.category,
     },
@@ -94,7 +103,8 @@ const schemas = [
           src={article.imageSrc}
           alt={article.imageAlt}
           eager={true}
-          widths={[640, 1200]}
+          highPriority={true}
+          widths={[640, 960]}
           sizes="(max-width: 900px) 100vw, 896px"
           class="w-full h-full object-cover object-center"
         />
@@ -149,7 +159,7 @@ const schemas = [
                   <OptimizedMedia
                     src={other.imageSrc}
                     alt={other.imageAlt}
-                    widths={[480, 800]}
+                    widths={[440, 720]}
                     sizes="(max-width: 768px) 100vw, 400px"
                     class="w-full h-full object-cover object-center transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.02]"
                   />

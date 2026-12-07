@@ -8,7 +8,9 @@ interface Props {
   class?: string;
   widths?: number[];
   sizes?: string;
+  quality?: number;
   eager?: boolean;
+  highPriority?: boolean;
   ariaHidden?: boolean;
   fallbackWidth?: number;
   fallbackHeight?: number;
@@ -18,18 +20,20 @@ const {
   src,
   alt,
   class: className = '',
-  widths = [640, 1200, 1920],
+  widths = [480, 960, 1440],
   sizes = '(max-width: 768px) 100vw, 1280px',
+  quality = 78,
   eager = false,
+  highPriority = false,
   ariaHidden = false,
   fallbackWidth,
   fallbackHeight,
 } = Astro.props;
 
-const optimized = resolveOptimizedImage(src);
+const optimized = await resolveOptimizedImage(src);
 const loading = eager ? 'eager' : 'lazy';
 const decoding = eager ? 'sync' : 'async';
-const fetchpriority = eager ? 'high' : undefined;
+const fetchpriority = highPriority ? 'high' : undefined;
 ---
 
 {
@@ -40,7 +44,7 @@ const fetchpriority = eager ? 'high' : undefined;
       widths={widths}
       sizes={sizes}
       format="webp"
-      quality={84}
+      quality={quality}
       loading={loading}
       decoding={decoding}
       fetchpriority={fetchpriority}

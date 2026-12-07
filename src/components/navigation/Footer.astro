@@ -1,6 +1,7 @@
 ---
 import { FOOTER_NAV_LINKS, SITE_CONFIG } from '../../config/site';
 import { SERVICES_DATA } from '../../data/services';
+import OptimizedMedia from '../ui/OptimizedMedia.astro';
 ---
 
 <footer class="bg-[var(--color-brand-dark)] text-white">
@@ -10,9 +11,18 @@ import { SERVICES_DATA } from '../../data/services';
       <div class="md:col-span-4 space-y-4">
         <a
           href="/"
-          class="font-display text-xl font-bold tracking-tight text-white inline-block"
+          aria-label={`${SITE_CONFIG.name} — Home`}
+          class="inline-block py-0.5"
         >
-          LANDDECK
+          <OptimizedMedia
+            src={SITE_CONFIG.logo}
+            alt={SITE_CONFIG.name}
+            widths={[240, 480]}
+            sizes="180px"
+            fallbackWidth={1203}
+            fallbackHeight={173}
+            class="h-6 w-auto object-contain brightness-0 invert block"
+          />
         </a>
         <div class="space-y-0.5 text-sm font-medium leading-relaxed">
           <p class="text-white">Evolve Your Story.</p>

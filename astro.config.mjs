@@ -6,6 +6,7 @@ const siteUrl = process.env.SITE_URL || 'https://withlanddeck.com';
 
 export default defineConfig({
   site: siteUrl,
+  base: '/',
   output: 'static',
   integrations: [
     sitemap({
