@@ -1,0 +1,56 @@
+---
+import OptimizedMedia from './OptimizedMedia.astro';
+
+interface Props {
+  slug: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  imageSrc: string;
+  imageAlt: string;
+  aspectClass?: string;
+}
+
+const {
+  slug,
+  category,
+  title,
+  excerpt,
+  imageSrc,
+  imageAlt,
+  aspectClass = 'aspect-[16/10]',
+} = Astro.props;
+---
+
+<article class="flex flex-col justify-between group" data-insight-card data-category={category}>
+  <div>
+    <a href={`/insights/${slug}`} class="block">
+      <div class={`${aspectClass} overflow-hidden bg-[var(--color-bg-hover)]`}>
+        <OptimizedMedia
+          src={imageSrc}
+          alt={imageAlt}
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 440px"
+          class="w-full h-full object-cover object-center transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.02]"
+        />
+      </div>
+      <div class="pt-5 space-y-2.5">
+        <h3 class="font-display text-xl sm:text-[1.375rem] font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] leading-snug group-hover:underline decoration-[var(--color-brand-primary)] underline-offset-4 decoration-[1.5px]">
+          {title}
+        </h3>
+        <p class="body-copy leading-[1.5] line-clamp-3">
+          {excerpt}
+        </p>
+      </div>
+    </a>
+  </div>
+  <div class="pt-4">
+    <button
+      type="button"
+      data-open-article={slug}
+      class="inline-flex items-center gap-1.5 text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-brand-accent)] hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer"
+    >
+      Read more <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+</article>

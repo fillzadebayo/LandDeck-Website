@@ -1,0 +1,22 @@
+{
+  "order": 5,
+  "slug": "why-infographics-fail",
+  "category": "Infographics",
+  "title": "Why most infographics fail — and how to fix them in three moves",
+  "excerpt": "The infographic problem is almost never a visual problem. It is almost always a structure problem. We break down the three structural errors that make most infographics confusing — and the three fixes that work every time.",
+  "readTime": "4 min read",
+  "publishedDate": "November 2025",
+  "imageSrc": "/src/assets/images/editorial_report_craft_1796637780057.jpg",
+  "imageAlt": "Editorial designer marking up infographic visual hierarchy by hand",
+  "sections": [
+    {
+      "heading": "Move 1: Establish a single reading path",
+      "body": "Readers abandon infographics when boxes compete equally for attention in every corner. Establish one unmistakable visual spine—top to bottom or left to right—before placing a single icon."
+    },
+    {
+      "heading": "Move 2: Cut half the statistics",
+      "body": "An infographic is a gateway to your report, not a compressed copy of it. Selecting three to five decisive metrics gives each number enough breathing room to stick in memory."
+    }
+  ],
+  "keyTakeaway": "Great infographics succeed through ruthless editing and one clear reading path."
+}

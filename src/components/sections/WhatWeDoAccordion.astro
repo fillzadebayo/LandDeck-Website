@@ -1,0 +1,153 @@
+---
+import { HOME_SERVICES } from '../../data/services';
+import OptimizedMedia from '../ui/OptimizedMedia.astro';
+---
+
+<section class="bg-[var(--color-bg-surface)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+  <div class="container-site space-y-10">
+    <div class="max-w-2xl space-y-4">
+      <p class="eyebrow-label">
+        HOW WE MAKE IMPACT
+      </p>
+      <h2
+        class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[var(--tracking-display)] leading-[1.06] text-[var(--color-brand-primary)]"
+        style="text-wrap: balance;"
+      >
+        Different stories call for different ways of telling them.
+      </h2>
+      <div class="space-y-3 body-copy max-w-xl">
+        <p>
+          Sometimes a story needs the space and detail of a report. Sometimes it needs a
+          presentation that brings the main ideas into focus, or a visual that helps a
+          difficult concept click.
+        </p>
+        <p>We work across formats to find the right way to share what matters.</p>
+      </div>
+    </div>
+
+    {/* Horizontal expanding photo accordion on desktop, stacked cards on mobile */}
+    <div id="services-accordion" class="flex flex-col lg:flex-row gap-3.5 lg:h-[450px]">
+      {
+        HOME_SERVICES.map((service, idx) => {
+          const isActive = idx === 0;
+          return (
+            <div
+              data-accordion-card
+              data-active={isActive ? 'true' : 'false'}
+              tabindex="0"
+              role="button"
+              aria-expanded={isActive ? 'true' : 'false'}
+              class={`group relative overflow-hidden rounded-[var(--radius-card)] cursor-pointer transition-[flex-grow] duration-[var(--duration-slow)] ease-out ${
+                isActive
+                  ? 'h-[360px] lg:h-full lg:flex-[3.4]'
+                  : 'h-[200px] lg:h-full lg:flex-1'
+              }`}
+            >
+              <OptimizedMedia
+                src={service.imageSrc}
+                alt={service.imageAlt}
+                widths={[600, 1100]}
+                sizes="(max-width: 1024px) 100vw, 680px"
+                class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[var(--duration-media)] group-hover:scale-[1.03]"
+              />
+              <div
+                data-accordion-scrim
+                aria-hidden="true"
+                class={`absolute inset-0 transition-opacity duration-[var(--duration-slow)] ${
+                  isActive
+                    ? 'bg-gradient-to-t from-black/85 via-black/40 to-black/30'
+                    : 'bg-gradient-to-t from-black/80 via-black/30 to-black/35'
+                }`}
+              />
+
+              <div class="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-white">
+                <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[var(--tracking-display)] text-white leading-tight">
+                  {service.title}
+                </h3>
+
+                <div class="space-y-4">
+                  <p
+                    data-accordion-desc
+                    class={`text-[15px] font-light tracking-[var(--tracking-body)] leading-[1.45] text-white/95 max-w-md ${
+                      isActive ? 'block' : 'hidden'
+                    }`}
+                  >
+                    {service.description}
+                  </p>
+                  <div>
+                    <a
+                      href={`/services#${service.serviceId}`}
+                      data-accordion-link
+                      class="inline-flex items-center gap-2 text-[14px] font-normal tracking-[var(--tracking-ui)] text-white hover:text-[var(--color-brand-accent)] transition-colors whitespace-nowrap"
+                    >
+                      Learn more <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <div class="pt-2">
+      <a
+        href="/services"
+        class="inline-flex items-center gap-2.5 px-6 py-3 text-[14px] font-normal tracking-[var(--tracking-ui)] bg-[var(--color-brand-primary)] text-white rounded-full hover:bg-[var(--color-brand-secondary)] transition-colors duration-[var(--duration-fast)] whitespace-nowrap shrink-0"
+      >
+        Explore all services <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const container = document.getElementById('services-accordion');
+  if (container) {
+    const cards = Array.from(container.querySelectorAll<HTMLElement>('[data-accordion-card]'));
+
+    const activateCard = (activeCard: HTMLElement) => {
+      cards.forEach((card) => {
+        const isTarget = card === activeCard;
+        card.setAttribute('aria-expanded', String(isTarget));
+        card.dataset.active = String(isTarget);
+
+        card.classList.toggle('h-[360px]', isTarget);
+        card.classList.toggle('lg:flex-[3.4]', isTarget);
+        card.classList.toggle('h-[200px]', !isTarget);
+        card.classList.toggle('lg:flex-1', !isTarget);
+
+        const desc = card.querySelector<HTMLElement>('[data-accordion-desc]');
+        if (desc) {
+          desc.classList.toggle('hidden', !isTarget);
+          desc.classList.toggle('block', isTarget);
+        }
+
+        const scrim = card.querySelector<HTMLElement>('[data-accordion-scrim]');
+        if (scrim) {
+          scrim.className = `absolute inset-0 transition-opacity duration-[var(--duration-slow)] ${
+            isTarget
+              ? 'bg-gradient-to-t from-black/85 via-black/40 to-black/30'
+              : 'bg-gradient-to-t from-black/80 via-black/30 to-black/35'
+          }`;
+        }
+      });
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('mouseenter', () => activateCard(card));
+      card.addEventListener('focus', () => activateCard(card));
+      card.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-accordion-link]')) return;
+        activateCard(card);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateCard(card);
+        }
+      });
+    });
+  }
+</script>

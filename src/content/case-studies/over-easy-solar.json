@@ -1,0 +1,77 @@
+{
+  "order": 2,
+  "slug": "over-easy-solar-visual-identity-and-communications",
+  "date": "October 2025",
+  "client": "Over Easy Solar",
+  "title": "Over Easy Solar, Visual Identity & Communications",
+  "serviceTag": "Visual Identity & Communications",
+  "categories": [
+    "Identity & Events",
+    "Digital & Campaigns"
+  ],
+  "overview": "A visual communication project supporting Over Easy Solar’s clean energy solutions through a refreshed visual identity and communication system.",
+  "outcome": "Established a stronger and more consistent visual language across editorial materials, marketing collateral and digital communications.",
+  "featured": true,
+  "sector": "Clean Energy Solutions",
+  "visualType": "over-easy-solar",
+  "thumbnailSrc": "/assets/aistudio/over-easy_a3278830.jpg",
+  "heroImage": "/assets/aistudio/OES6_643fe1ae.jpg",
+  "heroAlt": "Over Easy Solar tri-fold product brochure and About Us print collateral designed by LandDeck",
+  "heroLead": "Giving vertical rooftop solar engineering a crisp, modern editorial language across print brochures, datasheets, and digital campaigns.",
+  "shortSummary": "Refreshed visual identity and editorial system for clean solar energy solutions.",
+  "deliverables": [
+    "Refreshed Visual Identity System",
+    "Editorial & Marketing Collateral",
+    "Digital Communication Templates"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/OES3_b9f42790.jpg",
+      "alt": "Multi-panel Over Easy Solar brochure, green sedum roof case study, and production curve datasheet layout",
+      "caption": "Complete collateral grid unifying technical datasheets, problem/solution cards, and SDG alignment."
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Engineering clarity",
+      "statement": "Translating vertical bifacial PV engineering into visual proof architects and building owners grasp immediately.",
+      "body": "Over Easy Solar solves a distinct challenge: generating solar power on flat and green roofs without disturbing biodiversity. We built a structured graphic system that pairs clean gradient geometry with verifiable performance metrics."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/OES1_05a52896.jpg",
+          "alt": "XM-3 VPV Unit dark-blue technical brochure paired with partner testimonial",
+          "caption": "XM-3 VPV Unit specification sheet & partner endorsement spread."
+        },
+        {
+          "src": "/assets/aistudio/OES2_d03445fb.jpg",
+          "alt": "Light-tone vertical solar specification sheet highlighting green roof integration",
+          "caption": "Flexible light-surface collateral variant for architectural briefings."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Digital rollout",
+      "statement": "One visual rhythm from conference print handouts to LinkedIn campaign carousels.",
+      "body": "Modular metric cards highlighted key advantages—like a 60% reduction in rooftop installation work and dual-peak daily yield—giving commercial teams ready-to-deploy digital storytelling assets."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/OES4_03271c88.jpg",
+          "alt": "Clean energy digital stat cards highlighting 60% faster installation and zero flora impact",
+          "caption": "High-contrast digital campaign stat cards."
+        },
+        {
+          "src": "/assets/aistudio/OES5_1b982162.jpg",
+          "alt": "Modular orange and blue social media communication cards for Over Easy Solar",
+          "caption": "Social communication grid built for B2B engineering audiences."
+        }
+      ]
+    }
+  ]
+}

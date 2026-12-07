@@ -1,0 +1,61 @@
+{
+  "order": 6,
+  "slug": "isuna-policy-brief-series-state-level-data-visualisation",
+  "date": "September 2025",
+  "client": "ISUNA",
+  "title": "ISUNA Policy Brief Series, State-Level Data Visualisation",
+  "serviceTag": "State-Level Data Visualisation",
+  "categories": [
+    "Policy & Advocacy",
+    "Data Visualisation",
+    "Impact & Publications"
+  ],
+  "overview": "A large-scale policy communication project covering 36 state-specific policy briefs and their accompanying research and data.",
+  "outcome": "Turned complex state-level findings into clear, consistent and accessible visual publications, making the information easier to scan, understand and communicate.",
+  "sector": "Sub-National Policy & Governance",
+  "visualType": "isuna-states",
+  "thumbnailSrc": "/assets/aistudio/Isuna_ca0b5a6f.jpg",
+  "heroImage": "/assets/aistudio/ISP3_2ac44859.jpg",
+  "heroAlt": "Stacked printed copies of the ISUNA Project 10m state-level policy brief for Rivers State",
+  "heroLead": "Designing a repeatable 36-state editorial publication architecture that turns sub-national public health screening datasets into scannable policy briefs.",
+  "shortSummary": "Thirty-six state-specific policy briefs turning sub-national data into scannable publications.",
+  "deliverables": [
+    "36 State-Specific Policy Briefs",
+    "Sub-National Data Visualisation System",
+    "Consistent Editorial Publication Architecture"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/ISP2_42e0eeb3.jpg",
+      "alt": "Open spread detailing hypertension and diabetes prevalence with LGA geographic distribution maps",
+      "caption": "LGA-level prevalence mapping and demographic breakdowns paired with programme objectives."
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Designing at 36-state scale",
+      "statement": "Thirty-six distinct state datasets unified under one disciplined editorial system.",
+      "body": "Each Nigerian state carried unique LGA distributions, screening counts, and demographic splits. We engineered a flexible publication template where local silhouette maps, prevalence callouts, and demographic ratios stay effortless for state commissioners to scan in minutes."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/ISP1_f8bfa1ce.jpg",
+          "alt": "Section 3.0 Results and Impact spread showing screening coverage and lifestyle data blocks",
+          "caption": "Screening coverage, demographic rings, and lifestyle comparisons."
+        },
+        {
+          "src": "/assets/aistudio/ISP4_2c275a71.jpg",
+          "alt": "Result and Methodology spread for Rivers State policy brief showing 41,161 screened individuals",
+          "caption": "Age distribution and blood pressure / glucose outcome highlights."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Policy clarity on the ground",
+      "statement": "Enabling sub-national health teams to brief governors and partners without decoding raw spreadsheets."
+    }
+  ]
+}

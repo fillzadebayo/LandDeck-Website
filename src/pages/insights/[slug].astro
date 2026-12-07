@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OptimizedMedia from '../../components/ui/OptimizedMedia.astro';
+import BottomCta from '../../components/global/BottomCta.astro';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('insights')).sort((a, b) => a.data.order - b.data.order);
+
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      article: entry.data,
+      relatedArticles: entries
+        .filter((other) => other.data.slug !== entry.data.slug)
+        .slice(0, 3)
+        .map((other) => other.data),
+    },
+  }));
+}
+
+const { article, relatedArticles } = Astro.props;
+const pathname = `/insights/${article.slug}`;
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Insights', path: '/insights' },
+      { name: article.title, path: pathname },
+    ],
+    Astro.site
+  ),
+  buildArticleSchema(
+    {
+      title: article.title,
+      description: article.excerpt,
+      pathname,
+      image: article.imageSrc,
+      publishedDate: article.publishedDate,
+      section: article.category,
+    },
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title={`${article.title} — LandDeck Insights`}
+  description={article.excerpt}
+  canonicalPath={pathname}
+  ogImage={article.imageSrc}
+  ogType="article"
+  publishedTime={article.publishedDate}
+  schemas={schemas}
+>
+  <article class="bg-[var(--color-bg-primary)]">
+    <header class="container-site pt-10 sm:pt-16 pb-10 sm:pb-12 max-w-4xl">
+      <div class="mb-8">
+        <a
+          href="/insights"
+          class="inline-flex items-center gap-2 text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          All insights
+        </a>
+      </div>
+
+      <div class="space-y-5">
+        <p class="eyebrow-label">
+          {article.category} &middot; {article.publishedDate} &middot; {article.readTime}
+        </p>
+
+        <h1
+          class="font-display text-3xl sm:text-5xl font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          {article.title}
+        </h1>
+
+        <p class="text-lg sm:text-xl font-light tracking-[var(--tracking-body)] leading-[1.45] text-[var(--color-brand-primary)]">
+          {article.excerpt}
+        </p>
+      </div>
+    </header>
+
+    <div class="container-site max-w-4xl">
+      <div class="aspect-[16/9] bg-[var(--color-bg-surface)] overflow-hidden">
+        <OptimizedMedia
+          src={article.imageSrc}
+          alt={article.imageAlt}
+          eager={true}
+          widths={[640, 1200]}
+          sizes="(max-width: 900px) 100vw, 896px"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+    </div>
+
+    <div class="container-site max-w-4xl py-14 sm:py-20 space-y-10">
+      <div class="space-y-8">
+        {
+          article.sections.map((section) => (
+            <section class="space-y-3">
+              <h2 class="font-display text-2xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+                {section.heading}
+              </h2>
+              <p class="body-copy leading-[var(--leading-relaxed)]">
+                {section.body}
+              </p>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-6 sm:p-8 space-y-2">
+        <p class="eyebrow-label">Field Principle</p>
+        <p class="text-base sm:text-lg font-normal tracking-[-0.04em] text-[var(--color-brand-primary)] leading-relaxed">
+          {article.keyTakeaway}
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-20 border-t border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+          More insights
+        </h2>
+        <a
+          href="/insights"
+          class="text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)]"
+        >
+          View all &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {
+          relatedArticles.map((other) => (
+            <article class="group">
+              <a href={`/insights/${other.slug}`} class="block space-y-4">
+                <div class="aspect-[16/10] overflow-hidden bg-[var(--color-bg-hover)]">
+                  <OptimizedMedia
+                    src={other.imageSrc}
+                    alt={other.imageAlt}
+                    widths={[480, 800]}
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    class="w-full h-full object-cover object-center transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-display text-lg font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] leading-snug group-hover:underline decoration-[var(--color-brand-primary)] underline-offset-4 decoration-[1.5px]">
+                    {other.title}
+                  </h3>
+                  <p class="body-copy line-clamp-2">{other.excerpt}</p>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Have a report or dataset to communicate?"
+    subtext="Share your brief with us and we'll respond within 24 hours on business days."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+  />
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import { SERVICES_DATA } from '../data/services';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Services — Impact Reports, Policy Decks & Data Visualisation | LandDeck"
+  description="LandDeck designs impact reports, policy decks, data visualisations, infographics, pitch decks, brochures, and campaign visuals for NGOs and policy teams."
+  canonicalPath="/services"
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-5">
+      <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Services</p>
+      <h1
+        class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)] max-w-3xl"
+        style="text-wrap: balance;"
+      >
+        Design that communicates what research alone cannot.
+      </h1>
+      <p class="body-copy leading-relaxed max-w-2xl">
+        We specialise in visual communication for organisations that do important work — and need
+        it seen. Everything we build is rooted in your data, your audience, and the action you
+        want them to take.
+      </p>
+    </div>
+  </section>
+
+  {/* Detailed Service Blocks */}
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-20 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      {
+        SERVICES_DATA.map((service) => (
+          <article
+            id={service.id}
+            class="scroll-mt-24 bg-white border border-[var(--color-border-hairline)] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+          >
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-xs font-medium text-[var(--color-brand-secondary)]">{service.title}</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+                {service.tagline}
+              </h2>
+              <p class="body-copy leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 lg:pt-0 lg:border-l lg:border-[var(--color-border-hairline)] lg:pl-10">
+              <div class="space-y-2.5">
+                <h3 class="font-display text-sm font-semibold tracking-[var(--tracking-ui)] text-[var(--color-brand-primary)]">
+                  What&apos;s included
+                </h3>
+                <ul class="space-y-1.5 text-sm text-[var(--color-brand-primary)]">
+                  {service.whatsIncluded.map((item) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-[var(--color-brand-accent)]" aria-hidden="true">&middot;</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="space-y-4">
+                <div class="space-y-2.5">
+                  <h3 class="font-display text-sm font-semibold tracking-[var(--tracking-ui)] text-[var(--color-brand-primary)]">
+                    Ideal for
+                  </h3>
+                  <ul class="space-y-1.5 text-sm text-[var(--color-brand-primary)]">
+                    {service.idealFor.map((item) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-[var(--color-brand-secondary)]" aria-hidden="true">&middot;</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="pt-3 border-t border-[var(--color-border-hairline)]">
+                  <p class="text-xs text-[var(--color-brand-primary)]">Indicative starting rate</p>
+                  <p class="font-display text-base font-semibold text-[var(--color-brand-primary)] tabular-nums">
+                    {service.startingRate}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Engagement & Pricing */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24">
+    <div class="container-site space-y-10">
+      <div class="max-w-2xl space-y-2">
+        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">
+          Engagement &amp; Pricing
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+          Flexible models built around delivery cycles.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-8 space-y-3">
+          <h3 class="font-display text-lg font-semibold text-[var(--color-brand-primary)]">
+            Engagement types
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--color-brand-primary)] leading-relaxed">
+            Project-based (single deliverable) or retainer (ongoing communications partner).
+            Contact us to discuss your needs and receive a custom quote.
+          </p>
+        </div>
+
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-8 space-y-3">
+          <h3 class="font-display text-lg font-semibold text-[var(--color-brand-primary)]">
+            Starting rates
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--color-brand-primary)] leading-relaxed tabular-nums">
+            Impact Reports from $2,000 &middot; Policy Decks from $1,200 &middot; Infographics
+            from $400 &middot; Full retainers from $1,500/month
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors whitespace-nowrap shrink-0"
+        >
+          Ready to get started? Start a Project <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Your next report deserves to be read."
+    subtext="Tell us about your deliverable, audience, and timeline — we'll propose the clearest structure."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+  />
+</BaseLayout>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import { PROCESS_STEPS, TURNAROUND_TIMES } from '../data/process';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Process', path: '/process' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Process & Turnaround Times — LandDeck"
+  description="From brief to final print-ready and editable source files in 5 structured steps — built around NGO, policy, and international development timelines."
+  canonicalPath="/process"
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-5">
+      <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Process</p>
+      <h1
+        class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)] max-w-4xl"
+        style="text-wrap: balance;"
+      >
+        From brief to final file — built for impact organisations.
+      </h1>
+      <p class="body-copy leading-relaxed max-w-2xl">
+        We have designed this process around the realities of NGO and policy work: tight
+        deadlines, multiple stakeholders, last-minute data updates, and the pressure to
+        communicate clearly under time and budget constraints. Every step is intentional.
+        Nothing is wasted.
+      </p>
+    </div>
+  </section>
+
+  {/* 5-Step Process */}
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-24 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-6">
+      <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)] pb-2">5-Step Process</p>
+
+      <div class="space-y-5">
+        {
+          PROCESS_STEPS.map((step) => (
+            <div class="bg-white border border-[var(--color-border-hairline)] grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+              <div class="md:col-span-3 bg-[var(--color-brand-primary)] text-white p-6 sm:p-8 flex flex-row md:flex-col items-baseline md:items-start justify-between md:justify-center gap-2">
+                <span class="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
+                  {step.number}
+                </span>
+                <span class="font-display text-sm sm:text-base font-medium text-[var(--color-brand-accent)]">
+                  {step.label}
+                </span>
+              </div>
+
+              <div class="md:col-span-9 p-6 sm:p-8 space-y-3">
+                <h2 class="font-display text-xl sm:text-2xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+                  {step.title}
+                </h2>
+                <p class="body-copy leading-relaxed">
+                  {step.description}
+                </p>
+                <p class="text-xs sm:text-sm pt-2 border-t border-[var(--color-border-hairline)] text-[var(--color-brand-primary)]">
+                  <span class="font-semibold text-[var(--color-brand-accent)]">Deliverable: </span>
+                  {step.deliverable}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Turnaround Times Table */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24">
+    <div class="container-site space-y-8">
+      <div class="space-y-2 max-w-2xl">
+        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Turnaround Times</p>
+        <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+          Predictable delivery windows.
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto border border-[var(--color-border-hairline)]">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[var(--color-brand-primary)] text-white text-xs sm:text-sm">
+              <th scope="col" class="py-4 px-6 font-medium">Deliverable Type</th>
+              <th scope="col" class="py-4 px-6 font-medium">Standard Turnaround</th>
+              <th scope="col" class="py-4 px-6 font-medium">Rush Available</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-border-hairline)] text-sm">
+            {
+              TURNAROUND_TIMES.map((row) => (
+                <tr class="hover:bg-[var(--color-bg-surface)] transition-colors">
+                  <td class="py-4 px-6 font-medium text-[var(--color-brand-primary)]">
+                    {row.deliverableType}
+                  </td>
+                  <td class="py-4 px-6 font-mono tabular-nums text-[var(--color-brand-primary)] font-medium">
+                    {row.standardTurnaround}
+                  </td>
+                  <td class="py-4 px-6 text-[var(--color-brand-primary)] tabular-nums">
+                    {row.rushAvailable}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Ready to get started?"
+    subtext="Tell us about your project and we will come back to you within 24 hours."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+    secondaryEmail={true}
+  />
+</BaseLayout>

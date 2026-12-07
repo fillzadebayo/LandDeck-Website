@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "order": {
+      "type": "number"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "client": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "serviceTag": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Impact & Publications",
+          "Data Visualisation",
+          "Policy & Advocacy",
+          "Identity & Events",
+          "Digital & Campaigns"
+        ]
+      }
+    },
+    "overview": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "visualType": {
+      "type": "string",
+      "enum": [
+        "sww-impact",
+        "over-easy-solar",
+        "afrec-energy",
+        "plac-policy",
+        "aad-event",
+        "isuna-states",
+        "nwec-wind"
+      ]
+    },
+    "thumbnailSrc": {
+      "type": "string"
+    },
+    "heroImage": {
+      "type": "string"
+    },
+    "heroAlt": {
+      "type": "string"
+    },
+    "heroLead": {
+      "type": "string"
+    },
+    "shortSummary": {
+      "type": "string"
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "editorialBlocks": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "image-full"
+              },
+              "src": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "src",
+              "alt"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "image-pair"
+              },
+              "images": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "src": {
+                        "type": "string"
+                      },
+                      "alt": {
+                        "type": "string"
+                      },
+                      "caption": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "src",
+                      "alt"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "src": {
+                        "type": "string"
+                      },
+                      "alt": {
+                        "type": "string"
+                      },
+                      "caption": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "src",
+                      "alt"
+                    ]
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "type",
+              "images"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "callout"
+              },
+              "eyebrow": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "statement"
+            ]
+          }
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "order",
+    "slug",
+    "date",
+    "client",
+    "title",
+    "serviceTag",
+    "categories",
+    "overview",
+    "outcome",
+    "sector",
+    "visualType",
+    "thumbnailSrc",
+    "heroImage",
+    "heroAlt",
+    "heroLead",
+    "shortSummary",
+    "deliverables",
+    "editorialBlocks"
+  ]
+}

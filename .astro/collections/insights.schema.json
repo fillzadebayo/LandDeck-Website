@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "order": {
+      "type": "number"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "string"
+    },
+    "readTime": {
+      "type": "string"
+    },
+    "publishedDate": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "imageSrc": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "body"
+        ]
+      }
+    },
+    "keyTakeaway": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "order",
+    "slug",
+    "category",
+    "title",
+    "excerpt",
+    "readTime",
+    "publishedDate",
+    "imageSrc",
+    "imageAlt",
+    "sections",
+    "keyTakeaway"
+  ]
+}

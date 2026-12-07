@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { resolveOptimizedImage } from '../../utils/media';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  ariaHidden?: boolean;
+  fallbackWidth?: number;
+  fallbackHeight?: number;
+}
+
+const {
+  src,
+  alt,
+  class: className = '',
+  widths = [640, 1200, 1920],
+  sizes = '(max-width: 768px) 100vw, 1280px',
+  eager = false,
+  ariaHidden = false,
+  fallbackWidth,
+  fallbackHeight,
+} = Astro.props;
+
+const optimized = resolveOptimizedImage(src);
+const loading = eager ? 'eager' : 'lazy';
+const decoding = eager ? 'sync' : 'async';
+const fetchpriority = eager ? 'high' : undefined;
+---
+
+{
+  optimized ? (
+    <Image
+      src={optimized}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      format="webp"
+      quality={84}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      aria-hidden={ariaHidden ? 'true' : undefined}
+      referrerpolicy="no-referrer"
+      class={className}
+    />
+  ) : (
+    <img
+      src={src}
+      alt={alt}
+      width={fallbackWidth}
+      height={fallbackHeight}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      aria-hidden={ariaHidden ? 'true' : undefined}
+      referrerpolicy="no-referrer"
+      class={className}
+    />
+  )
+}

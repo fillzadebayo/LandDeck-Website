@@ -1,0 +1,22 @@
+{
+  "order": 6,
+  "slug": "pitch-deck-narrative-ask",
+  "category": "Pitch Decks",
+  "title": "The one structural change that made every pitch deck we touched better",
+  "excerpt": "Most pitch decks are built like reports: problem, solution, team, ask. We changed one thing — where the ask lives in the narrative — and the difference in how clients responded was immediate. Here is the principle behind it.",
+  "readTime": "4 min read",
+  "publishedDate": "October 2025",
+  "imageSrc": "/src/assets/images/work_snapshot_pitch_workshop_1796638786915.jpg",
+  "imageAlt": "Team collaborating on donor pitch deck structure and programme visuals",
+  "sections": [
+    {
+      "heading": "Frame the commitment early",
+      "body": "When funders have to wait until slide 14 to learn what you are asking them to back, they evaluate every earlier slide without context. Framing the partnership opportunity right after the core problem lets decision-makers read your evidence through the lens of action."
+    },
+    {
+      "heading": "Connect theory of change to measurable milestones",
+      "body": "Pairing clear programme logic visuals with transparent milestones builds trust faster than optimistic projections ever could."
+    }
+  ],
+  "keyTakeaway": "Give funders context for the partnership early so every proof slide builds toward a clear yes."
+}

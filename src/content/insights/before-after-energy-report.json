@@ -1,0 +1,22 @@
+{
+  "order": 4,
+  "slug": "before-after-energy-report",
+  "category": "Report Design",
+  "title": "Before & after: redesigning an off-grid energy market report",
+  "excerpt": "The Off-Grid Energy Market Report had strong data and important findings. The challenge was making those findings legible, navigable, and worth reading in full. Here is how we approached the redesign.",
+  "readTime": "4 min read",
+  "publishedDate": "December 2025",
+  "imageSrc": "/assets/aistudio/OES4_03271c88.jpg",
+  "imageAlt": "Clean energy market communication and visual infographic layout",
+  "sections": [
+    {
+      "heading": "Making market sizing scannable",
+      "body": "Technical energy researchers write with rigorous nuance, which often leaves key market opportunities buried mid-paragraph. Our redesign surfaced core gigawatt-hour gaps and investment thresholds into clean visual callouts at the start of every chapter."
+    },
+    {
+      "heading": "Cohesive sector infographic language",
+      "body": "We unified disparate tables and maps into one consistent energy sector visual system—so investors could move from executive summary to regional deep-dives without relearning how to read the graphics."
+    }
+  ],
+  "keyTakeaway": "Consistent visual systems turn dense market research into an actionable decision tool."
+}

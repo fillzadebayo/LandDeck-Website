@@ -1,0 +1,196 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { resolveOptimizedImage } from '../../utils/media';
+
+const insights = (await getCollection('insights')).sort((a, b) => a.data.order - b.data.order);
+
+const serializedInsights = await Promise.all(
+  insights.map(async (entry) => {
+    const resolved = resolveOptimizedImage(entry.data.imageSrc);
+    let optimizedSrc = entry.data.imageSrc;
+    if (resolved) {
+      const result = await getImage({ src: resolved, width: 960, format: 'webp', quality: 84 });
+      optimizedSrc = result.src;
+    }
+    return {
+      slug: entry.data.slug,
+      category: entry.data.category,
+      publishedDate: entry.data.publishedDate,
+      readTime: entry.data.readTime,
+      title: entry.data.title,
+      excerpt: entry.data.excerpt,
+      imageSrc: optimizedSrc,
+      imageAlt: entry.data.imageAlt,
+      sections: entry.data.sections,
+      keyTakeaway: entry.data.keyTakeaway,
+    };
+  })
+);
+---
+
+<dialog
+  id="article-reader-dialog"
+  class="editorial-dialog"
+  aria-labelledby="article-modal-title"
+>
+  <div class="flex flex-col max-h-[90dvh]">
+    <div class="flex items-center justify-between px-6 sm:px-8 py-4 border-b border-[var(--color-border-hairline)] shrink-0">
+      <div class="flex items-center gap-2 text-xs text-[var(--color-brand-primary)]">
+        <span id="article-modal-category" class="font-medium text-[var(--color-brand-secondary)]"></span>
+        <span aria-hidden="true">&middot;</span>
+        <span id="article-modal-date"></span>
+        <span aria-hidden="true">&middot;</span>
+        <span id="article-modal-readtime"></span>
+      </div>
+      <button
+        type="button"
+        id="article-modal-close"
+        class="inline-flex items-center justify-center w-9 h-9 text-[var(--color-brand-primary)] hover:bg-[var(--color-bg-surface)] rounded-[var(--radius-button)] transition-colors cursor-pointer"
+        aria-label="Close article"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="h-48 sm:h-56 border-b border-[var(--color-border-hairline)] overflow-hidden bg-[var(--color-bg-hover)] shrink-0">
+      <img
+        id="article-modal-image"
+        src=""
+        alt=""
+        referrerpolicy="no-referrer"
+        class="w-full h-full object-cover object-center"
+      />
+    </div>
+
+    <article class="p-6 sm:p-10 space-y-6 overflow-y-auto flex-1">
+      <h2
+        id="article-modal-title"
+        class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] leading-snug"
+      ></h2>
+      <p
+        id="article-modal-excerpt"
+        class="body-copy leading-relaxed border-b border-[var(--color-border-hairline)] pb-6"
+      ></p>
+
+      <div id="article-modal-sections" class="space-y-6"></div>
+
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-5 space-y-1">
+        <p class="text-xs font-medium text-[var(--color-brand-secondary)]">Field Principle</p>
+        <p
+          id="article-modal-takeaway"
+          class="text-[15px] font-normal tracking-[-0.04em] text-[var(--color-brand-primary)] leading-relaxed"
+        ></p>
+      </div>
+    </article>
+
+    <div class="px-6 sm:px-8 py-4 bg-[var(--color-bg-surface)] border-t border-[var(--color-border-hairline)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+      <a
+        id="article-modal-permalink"
+        href="/insights"
+        class="text-xs font-medium text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] underline underline-offset-4"
+      >
+        Open dedicated article page &rarr;
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors whitespace-nowrap shrink-0"
+      >
+        Discuss a Project <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="insights-modal-data" set:html={JSON.stringify(serializedInsights)} />
+
+<script>
+  interface InsightModalPayload {
+    slug: string;
+    category: string;
+    publishedDate: string;
+    readTime: string;
+    title: string;
+    excerpt: string;
+    imageSrc: string;
+    imageAlt: string;
+    sections: { heading: string; body: string }[];
+    keyTakeaway: string;
+  }
+
+  const dialog = document.getElementById('article-reader-dialog') as HTMLDialogElement | null;
+  const dataEl = document.getElementById('insights-modal-data');
+  const closeBtn = document.getElementById('article-modal-close');
+
+  if (dialog && dataEl?.textContent) {
+    const articles: InsightModalPayload[] = JSON.parse(dataEl.textContent);
+    const bySlug = new Map(articles.map((item) => [item.slug, item]));
+
+    const openArticle = (slug: string) => {
+      const article = bySlug.get(slug);
+      if (!article) return;
+
+      const setText = (id: string, value: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+
+      setText('article-modal-category', article.category);
+      setText('article-modal-date', article.publishedDate);
+      setText('article-modal-readtime', article.readTime);
+      setText('article-modal-title', article.title);
+      setText('article-modal-excerpt', article.excerpt);
+      setText('article-modal-takeaway', article.keyTakeaway);
+
+      const img = document.getElementById('article-modal-image') as HTMLImageElement | null;
+      if (img) {
+        img.src = article.imageSrc;
+        img.alt = article.imageAlt;
+      }
+
+      const permalink = document.getElementById('article-modal-permalink') as HTMLAnchorElement | null;
+      if (permalink) {
+        permalink.href = `/insights/${article.slug}`;
+      }
+
+      const sectionsContainer = document.getElementById('article-modal-sections');
+      if (sectionsContainer) {
+        sectionsContainer.replaceChildren();
+        article.sections.forEach((sec) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-2';
+
+          const h3 = document.createElement('h3');
+          h3.className =
+            'font-display text-lg font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]';
+          h3.textContent = sec.heading;
+
+          const p = document.createElement('p');
+          p.className = 'body-copy leading-relaxed';
+          p.textContent = sec.body;
+
+          wrap.append(h3, p);
+          sectionsContainer.appendChild(wrap);
+        });
+      }
+
+      dialog.showModal();
+    };
+
+    document.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-open-article]');
+      if (target) {
+        const slug = target.dataset.openArticle;
+        if (slug) openArticle(slug);
+      }
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>

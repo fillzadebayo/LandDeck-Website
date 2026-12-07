@@ -1,0 +1,44 @@
+---
+import OptimizedMedia from '../ui/OptimizedMedia.astro';
+---
+
+<section class="bg-[var(--color-bg-primary)] pt-20 sm:pt-28 pb-16 sm:pb-20">
+  <div class="container-site">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <p class="eyebrow-label">
+          WHY LANDDECK EXISTS
+        </p>
+
+        <h2 class="font-display text-[2.75rem] sm:text-[3.5rem] lg:text-[4rem] font-semibold tracking-[var(--tracking-display)] leading-[1.02] text-[var(--color-brand-primary)] max-w-[420px]">
+          We work with ideas that matter.
+        </h2>
+
+        <div class="space-y-4 body-copy max-w-[465px]">
+          <p>
+            Behind every report, presentation, or infographic is something someone wants to
+            communicate. It might be research that deserves a wider audience, work that needs
+            to be shared with the people it affects, or a vision that needs a little more
+            clarity.
+          </p>
+          <p>
+            We help bring those pieces together, making information easier to follow and
+            stories easier to connect with.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="aspect-[4/3] bg-[var(--color-bg-dark-media)] overflow-hidden">
+          <OptimizedMedia
+            src="/assets/aistudio/OES4_03271c88.jpg"
+            alt="Over Easy Solar visual communication and infographic showcase designed by LandDeck"
+            widths={[640, 1200]}
+            sizes="(max-width: 1024px) 100vw, 600px"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import { INDUSTRIES_DATA, INDUSTRY_FILTER_LABELS } from '../data/industries';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const caseStudies = (await getCollection('case-studies')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Industries', path: '/industries' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Industries We Work With — LandDeck"
+  description="LandDeck partners across international development, UN agencies, clean energy, public health, legislative advocacy, agriculture, and philanthropy."
+  canonicalPath="/industries"
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      <div class="max-w-3xl space-y-4">
+        <p class="eyebrow-label">
+          INDUSTRIES WE WORK WITH
+        </p>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Built for organisations moving policy, health, energy, and capital.
+        </h1>
+        <p class="body-copy leading-relaxed max-w-2xl">
+          Over seven years in Abuja and internationally, we have developed deep fluency in how
+          mission-driven, multilateral, and policy-focused teams communicate evidence, build
+          donor confidence, and persuade decision-makers.
+        </p>
+      </div>
+
+      <div class="pt-2 flex flex-wrap gap-2">
+        {
+          INDUSTRY_FILTER_LABELS.filter((label) => label !== 'All').map((label) => (
+            <span class="px-3.5 py-1.5 text-[13px] font-light tracking-[-0.04em] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)]">
+              {label}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Detailed Sector Breakdown */}
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-24 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      {
+        INDUSTRIES_DATA.map((industry) => {
+          const matchingCases = caseStudies
+            .filter((entry) => entry.data.categories.includes(industry.workCategory))
+            .slice(0, 2);
+
+          return (
+            <article class="bg-white border border-[var(--color-border-hairline)] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <p class="text-xs font-mono text-[var(--color-brand-secondary)]">{industry.number}</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] leading-snug">
+                  {industry.title}
+                </h2>
+                <p class="body-copy leading-[1.6]">
+                  {industry.description}
+                </p>
+                <div class="pt-3">
+                  <a
+                    href={`/work?category=${encodeURIComponent(industry.workCategory)}`}
+                    class="inline-flex items-center gap-1.5 text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors"
+                  >
+                    Explore {industry.workCategory} work <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 lg:pt-0 lg:border-l lg:border-[var(--color-border-hairline)] lg:pl-10">
+                <div class="space-y-3">
+                  <h3 class="font-display text-sm font-semibold tracking-[-0.04em] text-[var(--color-brand-primary)]">
+                    Typical deliverables
+                  </h3>
+                  <ul class="space-y-2 text-[14px] font-light tracking-[-0.04em] text-[var(--color-brand-primary)]">
+                    {industry.filterTags.map((tag) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-[var(--color-brand-accent)]" aria-hidden="true">
+                          &mdash;
+                        </span>
+                        <span>{tag} communications &amp; reporting</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="space-y-3">
+                  <h3 class="font-display text-sm font-semibold tracking-[-0.04em] text-[var(--color-brand-primary)]">
+                    Related projects
+                  </h3>
+                  <ul class="space-y-2.5 text-[14px] font-light tracking-[-0.04em] text-[var(--color-brand-primary)]">
+                    {matchingCases.map((entry) => (
+                      <li class="border-b border-[var(--color-border-hairline)] pb-2 last:border-b-0 last:pb-0">
+                        <a href={`/work/${entry.data.slug}`} class="group block">
+                          <p class="font-medium text-[var(--color-brand-primary)] group-hover:underline">
+                            {entry.data.client}
+                          </p>
+                          <p class="text-xs text-[#2E1B4E]/80">{entry.data.serviceTag}</p>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Have a project in one of these sectors?"
+    subtext="Tell us what you are building and who needs to understand it."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+  />
+</BaseLayout>

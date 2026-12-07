@@ -1,0 +1,56 @@
+{
+  "order": 3,
+  "slug": "african-energy-commission-publications-and-data-visualisation",
+  "date": "April 2025",
+  "client": "African Energy Commission",
+  "title": "African Energy Commission, Publications & Data Visualisation",
+  "serviceTag": "Publications & Data Visualisation",
+  "categories": [
+    "Impact & Publications",
+    "Data Visualisation"
+  ],
+  "overview": "An ongoing visual communication engagement supporting the African Energy Commission’s energy research and public-facing publications.",
+  "outcome": "Transformed complex energy research and technical information into structured, accessible and visually engaging publications and data-driven communication materials.",
+  "featured": true,
+  "sector": "Continental Energy Policy & Research",
+  "visualType": "afrec-energy",
+  "thumbnailSrc": "/assets/aistudio/frican_engery_council_de3a70cc.jpg",
+  "heroImage": "/assets/aistudio/frican_engery_council_de3a70cc.jpg",
+  "heroAlt": "African Energy Commission flagship energy publications and continental data visualisations",
+  "heroLead": "Structuring continental energy statistics and policy research into authoritative publications built for ministers, utilities, and multilateral partners.",
+  "shortSummary": "Structured publications and data visualisation for continental energy research.",
+  "deliverables": [
+    "Technical Research Publications",
+    "Continental Energy Data Visualisation",
+    "Public-Facing Editorial Templates"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "callout",
+      "eyebrow": "Research to readability",
+      "statement": "Making continental energy data navigable without diluting technical rigour.",
+      "body": "Technical energy bodies produce vital continent-wide datasets that frequently lose momentum inside dense tables. We created clear typographic hierarchies and custom chart modules tailored for rapid ministerial briefing."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/src/assets/images/studio_collaboration_human_1796637778526.jpg",
+          "alt": "Editorial publication review session",
+          "caption": "Multi-page research structure and grid calibration."
+        },
+        {
+          "src": "/src/assets/images/work_snapshot_data_viz_1796638787065.jpg",
+          "alt": "Regional energy data mapping and statistical review",
+          "caption": "Custom regional chart and energy corridor visualisations."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Consistent architecture",
+      "statement": "A reusable publication system built for ongoing continental reports.",
+      "body": "Structured editorial templates enabled internal research teams to carry a unified visual standard across successive statistical bulletins and policy briefings."
+    }
+  ]
+}

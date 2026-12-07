@@ -1,0 +1,114 @@
+---
+import { FOOTER_NAV_LINKS, SITE_CONFIG } from '../../config/site';
+import { SERVICES_DATA } from '../../data/services';
+---
+
+<footer class="bg-[var(--color-brand-dark)] text-white">
+  <div class="container-site py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[var(--color-border-on-dark)]">
+      {/* Column 1: Brand */}
+      <div class="md:col-span-4 space-y-4">
+        <a
+          href="/"
+          class="font-display text-xl font-bold tracking-tight text-white inline-block"
+        >
+          LANDDECK
+        </a>
+        <div class="space-y-0.5 text-sm font-medium leading-relaxed">
+          <p class="text-white">Evolve Your Story.</p>
+          <p class="text-[var(--color-brand-accent)]">Amplify Your Impact.</p>
+        </div>
+        <p class="text-sm text-white/80 leading-relaxed max-w-xs">
+          Visual communication for organisations that do important work — and need it seen.
+        </p>
+        <p class="text-xs text-[var(--color-brand-accent)] tracking-wide pt-1">
+          {SITE_CONFIG.domain}
+        </p>
+      </div>
+
+      {/* Column 2: Navigate */}
+      <div class="md:col-span-2 space-y-4">
+        <h3 class="text-sm font-semibold text-white tracking-wide">Navigate</h3>
+        <ul class="space-y-2.5 text-sm text-white/80">
+          {
+            FOOTER_NAV_LINKS.map((link) => (
+              <li>
+                <a href={link.path} class="hover:text-white transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {/* Column 3: Services */}
+      <div class="md:col-span-3 space-y-4">
+        <h3 class="text-sm font-semibold text-white tracking-wide">Services</h3>
+        <ul class="space-y-2.5 text-sm text-white/80">
+          {
+            SERVICES_DATA.map((service) => (
+              <li>
+                <a href={`/services#${service.id}`} class="hover:text-white transition-colors">
+                  {service.shortTitle === 'Brochures & Editorial Design' ? 'Brochures' : service.shortTitle}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {/* Column 4: Get in Touch */}
+      <div class="md:col-span-3 space-y-4">
+        <h3 class="text-sm font-semibold text-white tracking-wide">Get in Touch</h3>
+        <div class="space-y-2.5 text-sm text-white/80">
+          <p>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              class="hover:text-white transition-colors break-all"
+            >
+              {SITE_CONFIG.email}
+            </a>
+          </p>
+          <p>
+            <a href={SITE_CONFIG.phoneHref} class="hover:text-white transition-colors font-mono tabular-nums">
+              {SITE_CONFIG.phone}
+            </a>
+          </p>
+          <p class="text-white/80">{SITE_CONFIG.location}</p>
+          <p class="pt-2 text-[var(--color-brand-accent)] text-sm font-medium">
+            <a
+              href={SITE_CONFIG.social.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              class="hover:underline"
+            >
+              LinkedIn
+            </a>
+            <span class="mx-2 text-white/40" aria-hidden="true">|</span>
+            <a
+              href={SITE_CONFIG.social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              class="hover:underline"
+            >
+              Instagram
+            </a>
+          </p>
+          <p class="text-xs text-white/70 italic pt-1">
+            Visit our website to know more.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {/* Copyright line */}
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+      <p>
+        &copy; 2026 {SITE_CONFIG.legalName}. All rights reserved.{' '}
+        <span class="mx-1.5" aria-hidden="true">|</span> Built by LandDeck{' '}
+        <span class="mx-1.5" aria-hidden="true">|</span> {SITE_CONFIG.domain}
+      </p>
+    </div>
+  </div>
+</footer>

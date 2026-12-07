@@ -1,0 +1,145 @@
+---
+import { INDUSTRIES_DATA, INDUSTRY_FILTER_LABELS } from '../../data/industries';
+---
+
+<section class="bg-[var(--color-bg-primary)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+  <div class="container-site space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="max-w-2xl space-y-3">
+        <p class="eyebrow-label">
+          INDUSTRIES WE WORK WITH
+        </p>
+        <h2
+          class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[var(--tracking-display)] leading-[1.06] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Built for organisations moving policy, health, energy, and capital.
+        </h2>
+      </div>
+
+      <a
+        href="/industries"
+        class="inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-normal tracking-[var(--tracking-ui)] bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+      >
+        Explore industries <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    {/* Filter pills + Carousel arrows */}
+    <div class="border-t border-[var(--color-border-hairline)] pt-6 flex items-start justify-between gap-6">
+      <div
+        id="industries-filter-tabs"
+        class="flex flex-wrap items-center gap-2.5 flex-1"
+        role="tablist"
+        aria-label="Filter industries"
+      >
+        {
+          INDUSTRY_FILTER_LABELS.map((label, idx) => {
+            const isActive = idx === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                data-industry-filter={label}
+                aria-selected={isActive ? 'true' : 'false'}
+                class={`px-4 py-1.5 text-[13px] font-light tracking-[-0.04em] rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-[var(--color-brand-primary)] text-white border-[var(--color-brand-primary)]'
+                    : 'bg-white text-[var(--color-brand-primary)] border-[#2E1B4E]/35 hover:border-[var(--color-brand-primary)]'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 shrink-0 pt-1">
+        <button
+          type="button"
+          id="industries-scroll-left"
+          aria-label="Scroll industries left"
+          class="inline-flex items-center justify-center w-9 h-9 text-[#2E1B4E]/60 hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="industries-scroll-right"
+          aria-label="Scroll industries right"
+          class="inline-flex items-center justify-center w-9 h-9 text-[var(--color-brand-primary)] hover:text-[var(--color-brand-secondary)] transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    {/* Scrollable Text-Only Industry Cards */}
+    <div
+      id="industries-scroll-track"
+      class="flex gap-6 overflow-x-auto scroll-smooth pb-3 snap-x snap-mandatory"
+    >
+      {
+        INDUSTRIES_DATA.map((industry) => (
+          <article
+            data-industry-card
+            data-tags={industry.filterTags.join('|')}
+            class="w-[300px] sm:w-[340px] lg:w-[360px] shrink-0 snap-start bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-7 space-y-3"
+          >
+            <h3 class="font-display text-xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] leading-snug">
+              {industry.title}
+            </h3>
+            <p class="body-copy">
+              {industry.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabsRoot = document.getElementById('industries-filter-tabs');
+  const track = document.getElementById('industries-scroll-track');
+  const leftBtn = document.getElementById('industries-scroll-left');
+  const rightBtn = document.getElementById('industries-scroll-right');
+
+  if (tabsRoot && track) {
+    const tabs = Array.from(tabsRoot.querySelectorAll<HTMLButtonElement>('[data-industry-filter]'));
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-industry-card]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.industryFilter || 'All';
+
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.classList.toggle('bg-[var(--color-brand-primary)]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-[var(--color-brand-primary)]', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-[var(--color-brand-primary)]', !active);
+          btn.classList.toggle('border-[#2E1B4E]/35', !active);
+        });
+
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags || '').split('|');
+          const visible = selected === 'All' || tags.includes(selected);
+          card.hidden = !visible;
+        });
+
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      });
+    });
+
+    leftBtn?.addEventListener('click', () => track.scrollBy({ left: -380, behavior: 'smooth' }));
+    rightBtn?.addEventListener('click', () => track.scrollBy({ left: 380, behavior: 'smooth' }));
+  }
+</script>

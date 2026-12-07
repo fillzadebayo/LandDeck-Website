@@ -1,0 +1,131 @@
+{
+  "order": 1,
+  "slug": "she-writes-woman-10-year-impact-and-communications",
+  "date": "May 2026",
+  "client": "She Writes Woman",
+  "title": "She Writes Woman, 10-Year Impact & Communications",
+  "serviceTag": "Impact & Communications",
+  "categories": [
+    "Impact & Publications",
+    "Data Visualisation"
+  ],
+  "overview": "A comprehensive visual communication project documenting a decade of mental health advocacy, programmes and impact for She Writes Woman.",
+  "outcome": "Created a cohesive impact communication system that made the organisation’s data, stories and achievements easier to understand and communicate across reports, events and digital channels.",
+  "featured": true,
+  "sector": "Mental Health & Advocacy",
+  "visualType": "sww-impact",
+  "thumbnailSrc": "/assets/aistudio/she_wrties_woman_4c26df6f.jpg",
+  "heroImage": "/assets/aistudio/SWW5_0e811f98.jpg",
+  "heroAlt": "She Writes Woman 10-Year Thematic Impact Report cover and spread: A Decade of Courage, Care and Commitment",
+  "heroLead": "Turning ten years of helpline evidence, legal reform, and survivor-led mental health care into one unmistakable visual system.",
+  "shortSummary": "Documenting a decade of mental health advocacy, programmes, and community impact.",
+  "deliverables": [
+    "10-Year Impact Communication System",
+    "Flagship Decade Report & Data Stories",
+    "Event Visuals & Digital Channel Assets"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/SWW1_716750ed.jpg",
+      "alt": "Opening spread of the 2016–2026 Impact Report highlighting Pathways to Change and over 25,000 helpline calls",
+      "caption": "Pathways to Change & Decade Impact — introducing 25,000+ toll-free helpline calls alongside Hauwa Ojeifo’s founding story."
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Structuring a decade of work",
+      "statement": "Human stories paired with regional evidence made every number impossible to overlook.",
+      "body": "Rather than burying ten years of frontline advocacy in dense prose, we organised the decade into ten sharp thematic chapters—anchoring statistics with lived experiences and clear typographic rhythm."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/SWW4_a88678ae.jpg",
+          "alt": "The Geography of Crisis regional call concentration map across Nigeria",
+          "caption": "Regional call distribution & structural barrier mapping across Nigeria."
+        },
+        {
+          "src": "/assets/aistudio/SWW91_8ab56b10.jpg",
+          "alt": "Key Milestones 2016 to 2026 chronological timeline spread",
+          "caption": "Ten-year advocacy and legal milestone timeline, 2016–2026."
+        }
+      ]
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/SWW3_625a2331.jpg",
+      "alt": "The Helpline’s Life-Saving Impact spread featuring caller testimonials and crisis response outcomes",
+      "caption": "Helpline life-saving impact spread pairing caller quotes with crisis intervention metrics."
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Beyond the flagship report",
+      "statement": "One cohesive language spanning thematic reports, helpline briefs, and public broadcasts.",
+      "body": "The visual identity extended effortlessly from the 28-page impact report into dedicated helpline booklets, stakeholder decks, and rapid-response social awareness campaigns."
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/SWW7_856386c0.png",
+      "alt": "Overview of report spreads covering suicidal ideation data, mental health first response costs, and key milestones",
+      "caption": "Full editorial spread system across thematic chapters and comparative cost visuals."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/SWW11_c198f30e.jpg",
+          "alt": "Open SWW Helpline booklet cover reading Giving Mental Health a Voice in Nigeria",
+          "caption": "SWW Helpline front and back booklet architecture."
+        },
+        {
+          "src": "/assets/aistudio/SWW8_8bd86335.jpg",
+          "alt": "How It Works and Our Reach Over 10 Years helpline spread",
+          "caption": "Service flow, caller demographics, and geographic reach."
+        }
+      ]
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/SWW32_50518e8c.jpg",
+          "alt": "Flatlay of helpline spreads and beneficiaries overview",
+          "caption": "Editorial print suite arranged for partner distribution."
+        },
+        {
+          "src": "/assets/aistudio/SWW2_775eb029.jpg",
+          "alt": "Rolled-page mockup of Who We Serve and Looking Ahead sections",
+          "caption": "Who We Serve & forward roadmap for WhatsApp and primary care."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Public-facing campaigns",
+      "statement": "Designed to carry the same urgency onto broadcast media and social feeds.",
+      "body": "To reach communities beyond policy rooms, we created bold campaign templates for live media appearances, men’s mental health dialogues, and monthly Safe Place sessions."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/SWW33_ec481230.jpg",
+          "alt": "Arise News and 96.3 FM live broadcast promotional flyers",
+          "caption": "Live broadcast graphics for Arise News and 96.3 FM."
+        },
+        {
+          "src": "/assets/aistudio/SWW34_e08cf2d7.jpg",
+          "alt": "Safe Place and Men’s Mental Health Awareness Month social flyers",
+          "caption": "Community dialogue and Safe Place campaign visuals."
+        }
+      ]
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/SWW21_536791d4.jpg",
+      "alt": "Stacked print copies of the SWW Helpline publication",
+      "caption": "Print-ready helpline publication stack prepared for donors and community centres."
+    }
+  ]
+}

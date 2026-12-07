@@ -1,0 +1,27 @@
+{
+  "order": 2,
+  "slug": "5-data-viz-mistakes",
+  "category": "Data Visualisation",
+  "title": "5 data visualisation mistakes NGOs make in annual reports — and how to fix them",
+  "excerpt": "Most data visualisation errors in NGO reports aren't design failures — they're structural failures. Here are the five most common ones we see, why they happen, and exactly how to solve them.",
+  "readTime": "5 min read",
+  "publishedDate": "January 2026",
+  "featured": true,
+  "imageSrc": "/src/assets/images/work_snapshot_data_viz_1796638787065.jpg",
+  "imageAlt": "Designer and researcher analysing regional data maps and chart systems",
+  "sections": [
+    {
+      "heading": "1. Treating Excel defaults as finished charts",
+      "body": "Default spreadsheet exports carry heavy gridlines, rotated axis labels, and arbitrary colour palettes that fight the surrounding editorial typography. Stripping away chart junk and placing direct data labels directly on bars or lines cuts reading effort in half."
+    },
+    {
+      "heading": "2. Using pie charts for seven or more categories",
+      "body": "When slices fall below 8%, human eyes struggle to compare angles accurately. Switching to horizontal ranked bar charts immediately clarifies priority and lets long category labels read cleanly without awkward leader lines."
+    },
+    {
+      "heading": "3. Naming charts after the metric instead of the insight",
+      "body": "A title like \"Figure 4: Programme Outreach 2024\" forces the reader to decode the graphic to learn what happened. Lead with the conclusion instead: \"Rural clinic attendance doubled after mobile outreach launched in Q2.\""
+    }
+  ],
+  "keyTakeaway": "Lead every chart with the insight it proves, then remove every line and legend that slows comprehension."
+}

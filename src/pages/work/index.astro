@@ -1,0 +1,186 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyCard from '../../components/ui/CaseStudyCard.astro';
+import BottomCta from '../../components/global/BottomCta.astro';
+import { type WorkCategory } from '../../data/industries';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const FILTER_TABS: WorkCategory[] = [
+  'All',
+  'Impact & Publications',
+  'Data Visualisation',
+  'Policy & Advocacy',
+  'Identity & Events',
+  'Digital & Campaigns',
+];
+
+const caseStudies = (await getCollection('case-studies')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Work', path: '/work' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Work & Portfolio — LandDeck"
+  description="From 10-year impact communication systems to 36 state-level policy briefs — explore LandDeck case studies across health, energy, advocacy, and development."
+  canonicalPath="/work"
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-12 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      <div class="max-w-3xl space-y-4">
+        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">
+          Work &amp; Portfolio
+        </p>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Work that moves people and policy.
+        </h1>
+        <p class="body-copy leading-relaxed max-w-2xl">
+          From 10-year impact systems to 36 state-level policy briefs — here is what we have built.
+        </p>
+      </div>
+
+      {/* Filter Tabs */}
+      <div
+        id="work-filter-tabs"
+        class="flex flex-wrap items-center gap-2 pt-2"
+        role="tablist"
+        aria-label="Filter projects by category"
+      >
+        {
+          FILTER_TABS.map((tab, idx) => {
+            const isActive = idx === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                data-work-filter={tab}
+                aria-selected={isActive ? 'true' : 'false'}
+                class={`px-4 py-2 text-xs sm:text-sm font-medium rounded-[var(--radius-button)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-[var(--color-brand-primary)] text-white'
+                    : 'bg-[var(--color-bg-surface)] text-[var(--color-brand-primary)] border border-[var(--color-border-hairline)] hover:border-[var(--color-brand-secondary)]'
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Project Cards Grid */}
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-20">
+    <div class="container-site">
+      <div class="flex items-center justify-between mb-8 text-xs text-[var(--color-brand-primary)]">
+        <span aria-live="polite">
+          Showing{' '}
+          <strong id="work-count-number" class="text-[var(--color-brand-primary)] font-mono tabular-nums">
+            {caseStudies.length}
+          </strong>{' '}
+          <span id="work-count-label">{caseStudies.length === 1 ? 'case study' : 'case studies'}</span>
+        </span>
+      </div>
+
+      <div id="work-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {
+          caseStudies.map((entry) => (
+            <div data-work-card data-categories={entry.data.categories.join('|')}>
+              <CaseStudyCard
+                slug={entry.data.slug}
+                title={entry.data.title}
+                shortSummary={entry.data.shortSummary}
+                thumbnailSrc={entry.data.thumbnailSrc}
+                client={entry.data.client}
+                date={entry.data.date}
+                variant="grid"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Working on something similar?"
+    subtext="We'd love to hear about it."
+    ctaLabel="Get in Touch"
+    ctaTo="/contact"
+  />
+</BaseLayout>
+
+<script>
+  const tabsRoot = document.getElementById('work-filter-tabs');
+  const grid = document.getElementById('work-projects-grid');
+  const countEl = document.getElementById('work-count-number');
+  const labelEl = document.getElementById('work-count-label');
+
+  if (tabsRoot && grid) {
+    const tabs = Array.from(tabsRoot.querySelectorAll<HTMLButtonElement>('[data-work-filter]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-work-card]'));
+
+    const applyFilter = (category: string, updateUrl: boolean) => {
+      let visibleCount = 0;
+
+      tabs.forEach((btn) => {
+        const active = btn.dataset.workFilter === category;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('bg-[var(--color-brand-primary)]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-[var(--color-bg-surface)]', !active);
+        btn.classList.toggle('text-[var(--color-brand-primary)]', !active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-[var(--color-border-hairline)]', !active);
+      });
+
+      cards.forEach((card) => {
+        const cats = (card.dataset.categories || '').split('|');
+        const visible = category === 'All' || cats.includes(category);
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visibleCount);
+      if (labelEl) labelEl.textContent = visibleCount === 1 ? 'case study' : 'case studies';
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (category === 'All') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', category);
+        }
+        window.history.replaceState({}, '', url);
+      }
+    };
+
+    const initialParam = new URLSearchParams(window.location.search).get('category');
+    if (initialParam && tabs.some((t) => t.dataset.workFilter === initialParam)) {
+      applyFilter(initialParam, false);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.dataset.workFilter || 'All';
+        applyFilter(cat, true);
+      });
+    });
+  }
+</script>

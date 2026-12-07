@@ -1,0 +1,101 @@
+---
+import { SITE_CONFIG, UPLOADED_CLIENT_LOGOS } from '../../config/site';
+import OptimizedMedia from '../ui/OptimizedMedia.astro';
+---
+
+<section class="relative overflow-hidden bg-[var(--color-bg-primary)] border-b border-[var(--color-border-hairline)]">
+  <OptimizedMedia
+    src={SITE_CONFIG.heroBgImage}
+    alt=""
+    ariaHidden={true}
+    eager={true}
+    widths={[960, 1600, 2456]}
+    sizes="100vw"
+    class="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-r from-white/75 via-white/30 to-transparent pointer-events-none"
+  ></div>
+  {/* Soft white film at the bottom for logo legibility */}
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-white/95 via-white/75 to-transparent pointer-events-none"
+  ></div>
+
+  <div class="relative container-site pt-20 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+    <div class="max-w-[530px] space-y-6">
+      <p class="eyebrow-label">
+        THOUGHTFUL DESIGN FOR WORK THAT MATTERS
+      </p>
+
+      <h1 class="font-display text-[3.25rem] sm:text-[4.25rem] lg:text-[4.75rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-hero)] text-[var(--color-brand-primary)]">
+        We Make Complex Ideas Impossible to Ignore.
+      </h1>
+
+      <div class="space-y-4 text-[15px] font-light tracking-[var(--tracking-body)] leading-[1.45] text-[var(--color-brand-primary)] max-w-[465px]">
+        <p>
+          Some stories are about changing lives. Others are about new ideas, important
+          research, or a better way of doing things. Whatever the story, the way we share it
+          helps people understand why it matters.
+        </p>
+        <p>
+          LandDeck works with organisations to bring their ideas to life through thoughtful
+          design and visual communication.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="/contact" class="btn-primary">
+          Bring us the problem <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/work" class="btn-secondary">
+          See our work
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {/* Scrollable Dark Purple Client Logo Thumbnails — Strictly Clipped to Container Width */}
+  <div class="relative z-10 pb-10 pt-4 container-site">
+    <div class="marquee-wrapper relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+      <div class="flex items-center gap-12 sm:gap-16 w-max animate-marquee">
+        {
+          UPLOADED_CLIENT_LOGOS.map((client) => (
+            <div class="flex items-center justify-center shrink-0 h-10 opacity-90 hover:opacity-100 transition-opacity duration-[var(--duration-base)]">
+              <OptimizedMedia
+                src={client.src}
+                alt={client.name}
+                widths={[200, 400]}
+                sizes="180px"
+                eager={true}
+                fallbackWidth={client.width}
+                fallbackHeight={client.height}
+                class="h-7 sm:h-8 w-auto object-contain"
+              />
+            </div>
+          ))
+        }
+        {
+          UPLOADED_CLIENT_LOGOS.map((client) => (
+            <div
+              aria-hidden="true"
+              class="flex items-center justify-center shrink-0 h-10 opacity-90 hover:opacity-100 transition-opacity duration-[var(--duration-base)]"
+            >
+              <OptimizedMedia
+                src={client.src}
+                alt=""
+                ariaHidden={true}
+                widths={[200, 400]}
+                sizes="180px"
+                fallbackWidth={client.width}
+                fallbackHeight={client.height}
+                class="h-7 sm:h-8 w-auto object-contain"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

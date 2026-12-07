@@ -1,0 +1,27 @@
+{
+  "order": 1,
+  "slug": "sww-10-year-behind-scenes",
+  "category": "Impact Reports",
+  "title": "How we designed a 10-year mental health impact report from scratch",
+  "excerpt": "A behind-the-scenes look at how we approached the SWW 10-Year Impact Report: structuring 10 thematic areas, visualising 25,000 helpline calls, and designing across 28 pages without losing the human at the centre of each data point.",
+  "readTime": "6 min read",
+  "publishedDate": "February 2026",
+  "featured": true,
+  "imageSrc": "/src/assets/images/studio_collaboration_human_1796637778526.jpg",
+  "imageAlt": "Studio team reviewing multi-page mental health impact reports",
+  "sections": [
+    {
+      "heading": "Starting with ten years of raw evidence",
+      "body": "When an organisation marks a decade of frontline work, the temptation is to include every archive photo, every workshop count, and every footnote. For She Writes Woman, our first step wasn't picking colours—it was sorting ten years of advocacy, legal reform, and 25,000+ helpline calls into ten clear thematic chapters."
+    },
+    {
+      "heading": "Keeping the person visible inside the statistic",
+      "body": "Mental health data can feel clinical when reduced to bar graphs alone. We paired regional geographic maps and helpline volume charts with grounded human quotes and restrained whitespace so donors and community members alike could pause and connect with the lived reality behind the numbers."
+    },
+    {
+      "heading": "Designing for two reading speeds",
+      "body": "Donors often skim a 28-page report in three minutes before deciding whether to read in full. By building clear callout hierarchies—headline takeaways, sub-metrics, and concise thematic summaries—the report rewards both the three-minute skim and the deep policy read."
+    }
+  ],
+  "keyTakeaway": "Structure ten years of impact into clear thematic chapters before opening a single layout file."
+}

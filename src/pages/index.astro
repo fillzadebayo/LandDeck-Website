@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import WhyLandDeckSection from '../components/sections/WhyLandDeckSection.astro';
+import WhyChooseUsSection from '../components/sections/WhyChooseUsSection.astro';
+import WhatWeDoAccordion from '../components/sections/WhatWeDoAccordion.astro';
+import IndustriesCarousel from '../components/sections/IndustriesCarousel.astro';
+import SelectedWorkCarousel from '../components/sections/SelectedWorkCarousel.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import InsightsPreviewSection from '../components/sections/InsightsPreviewSection.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import ArticleModal from '../components/ui/ArticleModal.astro';
+import { SITE_CONFIG } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [buildBreadcrumbSchema([{ name: 'Home', path: '/' }], Astro.site)];
+---
+
+<BaseLayout
+  title={SITE_CONFIG.defaultTitle}
+  description={SITE_CONFIG.defaultDescription}
+  canonicalPath="/"
+  schemas={schemas}
+>
+  <HeroSection />
+  <WhyLandDeckSection />
+  <WhyChooseUsSection />
+  <WhatWeDoAccordion />
+  <IndustriesCarousel />
+  <SelectedWorkCarousel />
+
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-28">
+    <div class="container-site space-y-24">
+      <TestimonialsSection />
+      <InsightsPreviewSection />
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Your next report deserves to be read."
+    subtext="Let's make sure it is. We work with NGOs, policy organisations, and development sector bodies globally."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+  />
+
+  <ArticleModal />
+</BaseLayout>

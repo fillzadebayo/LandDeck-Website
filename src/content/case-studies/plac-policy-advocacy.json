@@ -1,0 +1,47 @@
+{
+  "order": 4,
+  "slug": "plac-policy-advocacy-and-data-storytelling",
+  "date": "November 2025",
+  "client": "PLAC",
+  "title": "PLAC, Policy Advocacy & Data Storytelling",
+  "serviceTag": "Policy Advocacy & Data Storytelling",
+  "categories": [
+    "Policy & Advocacy",
+    "Data Visualisation",
+    "Digital & Campaigns"
+  ],
+  "overview": "A policy communication project focused on making complex legislative and advocacy information easier for the public to understand.",
+  "outcome": "Created accessible visual and motion-based communication that translated policy information and data into engaging digital advocacy content.",
+  "sector": "Legislative & Democratic Advocacy",
+  "visualType": "plac-policy",
+  "thumbnailSrc": "/assets/aistudio/Plac_18241354.jpg",
+  "heroImage": "/assets/aistudio/PLC3_b31038af.jpg",
+  "heroAlt": "PLAC Special Seats Bill digital web and mobile advocacy platform showcase",
+  "heroLead": "Translating constitutional reform and legislative representation data into clear web storytelling citizens can engage with immediately.",
+  "shortSummary": "Visual and motion storytelling translating legislative advocacy for public understanding.",
+  "deliverables": [
+    "Policy Advocacy Visual System",
+    "Legislative Data Storytelling Assets",
+    "Motion-Based Digital Advocacy Content"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "callout",
+      "eyebrow": "Accessible democracy",
+      "statement": "Turning constitutional amendment language into a public story people can actually share.",
+      "body": "When legislative advocacy stays locked inside legal briefs, public momentum stalls. For PLAC’s work on women’s legislative representation and the Special Seats Bill, we paired crisp web explainers with shareable social data cards."
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/Plac_18241354.jpg",
+      "alt": "PLAC legislative advocacy campaign and motion-ready visual storytelling suite",
+      "caption": "Multi-format digital advocacy visuals designed for mobile-first public engagement."
+    },
+    {
+      "type": "callout",
+      "eyebrow": "Built for engagement",
+      "statement": "Every chart and digital frame was engineered to clarify what representation looks like across national and state assemblies.",
+      "body": "Combined web modules, explainer graphics, and motion assets anchored civic conversations around verifiable assembly statistics."
+    }
+  ]
+}

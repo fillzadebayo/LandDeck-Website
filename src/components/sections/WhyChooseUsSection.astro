@@ -1,0 +1,59 @@
+---
+const DIFFERENTIATORS = [
+  {
+    title: 'We speak your sector.',
+    body: "Seven years working with NGOs, energy policy bodies, UN agencies, and international development organisations. We don't need to be briefed on what an impact report is for.",
+  },
+  {
+    title: 'Data earns its place.',
+    body: "Every chart, map, and infographic is built around clarity first. If a visual doesn't communicate faster than text, it doesn't make the cut. No decoration for decoration's sake.",
+  },
+  {
+    title: 'Africa-based. Globally relevant.',
+    body: 'Based in Abuja, Nigeria. We bring deep context to African development work while delivering to international standards that satisfy US and European audiences.',
+  },
+];
+---
+
+<section class="bg-[var(--color-bg-primary)] pb-20 sm:pb-28 border-b border-[var(--color-border-hairline)]">
+  <div class="container-site">
+    <div class="pt-14 border-t border-[var(--color-border-hairline)] space-y-10">
+      <div class="max-w-2xl space-y-2">
+        <p class="eyebrow-text">
+          Why Organisations Choose Us
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+          Design that understands your world.
+        </h2>
+      </div>
+
+      <div class="overflow-hidden bg-[var(--color-bg-surface)]">
+        <img
+          src="/assets/aistudio/Web_Gif__1__d17b0313.gif"
+          alt="LandDeck visual communication and digital campaign showcase"
+          width="2000"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          class="w-full h-[210px] sm:h-[290px] lg:h-[365px] block object-cover object-center"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {
+          DIFFERENTIATORS.map((item) => (
+            <div class="p-6 sm:p-7 rounded-[var(--radius-button)] transition-colors duration-[var(--duration-base)] hover:bg-[var(--color-bg-hover)] space-y-3">
+              <h3 class="font-display text-xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+                {item.title}
+              </h3>
+              <p class="body-copy">
+                {item.body}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

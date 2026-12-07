@@ -1,0 +1,172 @@
+---
+import { NAV_LINKS, SITE_CONFIG } from '../../config/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const isRouteActive = (linkPath: string) => {
+  if (linkPath === '/') return currentPath === '/';
+  return currentPath === linkPath || currentPath.startsWith(`${linkPath}/`);
+};
+---
+
+<header class="sticky top-0 z-[var(--z-header)] bg-white/95 backdrop-blur-sm border-b border-[var(--color-border-hairline)]">
+  <div class="container-site h-[var(--header-height)] flex items-center justify-between gap-8">
+    {/* Zone 1: Single text element wordmark */}
+    <a
+      href="/"
+      class="font-display text-xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] whitespace-nowrap shrink-0"
+    >
+      {SITE_CONFIG.name}
+    </a>
+
+    {/* Zone 2: Clean single-line text navigation links */}
+    <nav
+      class="hidden md:flex items-center gap-7 text-[14px] font-light tracking-[-0.04em] text-[var(--color-brand-primary)]"
+      aria-label="Primary Navigation"
+    >
+      {
+        NAV_LINKS.map((link) => {
+          const active = isRouteActive(link.path);
+          return (
+            <a
+              href={link.path}
+              aria-current={active ? 'page' : undefined}
+              class={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-[var(--duration-fast)] ${
+                active ? 'font-semibold' : ''
+              }`}
+            >
+              {link.label}
+              <span
+                aria-hidden="true"
+                class={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[var(--color-brand-accent)] transition-opacity duration-[var(--duration-fast)] ${
+                  active ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    {/* Zone 3: 1 primary action + mobile drawer trigger */}
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href="/contact"
+        class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium tracking-wide bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors duration-[var(--duration-fast)] whitespace-nowrap shrink-0"
+      >
+        Get Started <span aria-hidden="true">&rarr;</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 text-[var(--color-brand-primary)] hover:bg-[var(--color-bg-surface)] rounded-[var(--radius-button)] transition-colors cursor-pointer"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg
+          id="mobile-icon-open"
+          class="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+        <svg
+          id="mobile-icon-close"
+          class="w-5 h-5 hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {/* Mobile Menu Drawer */}
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="md:hidden border-t border-[var(--color-border-hairline)] bg-white px-6 py-5"
+  >
+    <nav class="flex flex-col gap-3" aria-label="Mobile Navigation">
+      <a
+        href="/"
+        aria-current={currentPath === '/' ? 'page' : undefined}
+        class={`py-2 text-base ${currentPath === '/' ? 'font-semibold' : 'font-medium'} text-[var(--color-brand-primary)]`}
+      >
+        Home
+      </a>
+      {
+        NAV_LINKS.map((link) => {
+          const active = isRouteActive(link.path);
+          return (
+            <a
+              href={link.path}
+              aria-current={active ? 'page' : undefined}
+              class={`py-2 text-base ${active ? 'font-semibold' : 'font-medium'} text-[var(--color-brand-primary)]`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+      <div class="pt-3 border-t border-[var(--color-border-hairline)]">
+        <a
+          href="/contact"
+          class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors"
+        >
+          Get Started <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('mobile-icon-open');
+  const iconClose = document.getElementById('mobile-icon-close');
+
+  if (toggleBtn && drawer && iconOpen && iconClose) {
+    const setMenuOpen = (isOpen: boolean) => {
+      drawer.hidden = !isOpen;
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyOpen);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

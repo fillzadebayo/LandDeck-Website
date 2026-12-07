@@ -1,0 +1,6 @@
+{
+  "name": "LandDeck — Visual Communication for Organisations That Matter",
+  "description": "LandDeck partners with NGOs, policy organisations, and international development bodies to design impact reports, policy decks, and data visuals that get read — and acted on.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

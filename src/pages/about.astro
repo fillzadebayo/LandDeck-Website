@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptimizedMedia from '../components/ui/OptimizedMedia.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import { PARTNER_ORGANISATIONS, VALUES_DATA } from '../data/about';
+import { STUDIO_MEDIA } from '../utils/media';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="About LandDeck — Founded by Tope Adebayo | Abuja & Global"
+  description="LandDeck is a visual communication studio built for organisations that move policy, protect lives, and change systems. Meet founder Tope Adebayo and our partner network."
+  canonicalPath="/about"
+  ogImage={STUDIO_MEDIA.collaboration}
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-5">
+      <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">About LandDeck</p>
+      <h1
+        class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)] max-w-4xl"
+        style="text-wrap: balance;"
+      >
+        We believe the most important work in the world deserves to be seen.
+      </h1>
+      <p class="body-copy leading-relaxed max-w-2xl">
+        LandDeck is a design studio built for organisations that move policy, protect lives,
+        and change systems. We make their work visible.
+      </p>
+    </div>
+  </section>
+
+  {/* Our Story */}
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="space-y-2">
+          <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Why We Exist</p>
+          <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+            Our Story
+          </h2>
+        </div>
+
+        <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
+          <p>
+            LandDeck started with a simple observation: the organisations doing the most
+            important work in the world were often communicating it the worst. Not because they
+            lacked ideas or evidence — but because they lacked the design thinking and visual
+            communication expertise to make those ideas land.
+          </p>
+          <p>
+            Over seven years of working with energy policy bodies, mental health NGOs,
+            international development organisations, UN agencies, and US foundations, we
+            refined a single capability: taking complex, data-heavy, time-sensitive work and
+            making it as important to look at as it is to know.
+          </p>
+          <p>
+            Today, LandDeck works with organisations across Africa, Europe, and North America —
+            from Abuja to the United Nations — on the reports, decks, and visuals that represent
+            their work to the world.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="h-full min-h-[320px] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+          <OptimizedMedia
+            src={STUDIO_MEDIA.collaboration}
+            alt="Design and strategy collaboration at LandDeck studio"
+            widths={[640, 1200]}
+            sizes="(max-width: 1024px) 100vw, 600px"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Who We Are — Tope Adebayo */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-5">
+        <div class="aspect-[3/4] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
+          <OptimizedMedia
+            src={STUDIO_MEDIA.topePortrait}
+            alt="Portrait of Tope Adebayo, Founder & Lead Designer at LandDeck"
+            widths={[480, 960]}
+            sizes="(max-width: 1024px) 100vw, 480px"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-1.5">
+          <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Who We Are</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+            Tope Adebayo
+          </h2>
+          <p class="text-sm font-medium text-[var(--color-brand-accent)]">
+            Founder &amp; Lead Designer, LandDeck
+          </p>
+        </div>
+
+        <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
+          <p>
+            Tope Adebayo is a design engineer and visual communication specialist with a
+            background in Computer Science and Systems Analysis. He founded LandDeck after seven
+            years of working at the intersection of design, data, and policy — building visual
+            communication systems for some of Nigeria&apos;s most important institutions and
+            international development organisations.
+          </p>
+          <p>
+            He has designed impact reports, policy decks, and data visualisation systems for
+            UNICEF, All On, AfriLabs, the International Organisation for Migration, the National
+            Primary Health Care Development Agency of Nigeria, the Fund for Greater Hartford in
+            the United States, and dozens of other NGOs and development sector organisations.
+          </p>
+          <p>
+            His work is driven by a belief that data without design is just noise — and that the
+            organisations doing the most important work in the world deserve to be understood at
+            first glance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Our Values */}
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-10">
+      <div class="space-y-2">
+        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Our Values</p>
+        <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+          Three principles behind every deliverable.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {
+          VALUES_DATA.map((val, idx) => (
+            <div
+              class={`p-8 space-y-3 border ${
+                idx === 1
+                  ? 'bg-[var(--color-brand-primary)] text-white border-[var(--color-brand-primary)]'
+                  : 'bg-white text-[var(--color-brand-primary)] border-[var(--color-border-hairline)]'
+              }`}
+            >
+              <p
+                class={`font-mono text-sm ${
+                  idx === 1 ? 'text-[var(--color-brand-accent)]' : 'text-[var(--color-brand-secondary)]'
+                }`}
+              >
+                {val.number}
+              </p>
+              <h3 class="font-display text-xl font-semibold">{val.title}</h3>
+              <p
+                class={`text-sm leading-relaxed ${
+                  idx === 1 ? 'text-white/85' : 'text-[var(--color-brand-primary)]'
+                }`}
+              >
+                {val.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Clients & Partners — 5-per-row Logo Grid */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24">
+    <div class="container-site space-y-10">
+      <div class="space-y-2">
+        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">
+          Clients &amp; Partners
+        </p>
+        <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+          Organisations We&apos;ve Worked With
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-t border-l border-[var(--color-border-hairline)]">
+        {
+          PARTNER_ORGANISATIONS.map((org) => (
+            <div class="border-r border-b border-[var(--color-border-hairline)] p-6 flex flex-col items-center justify-center text-center gap-2 min-h-[120px] group hover:bg-[var(--color-bg-surface)] transition-colors">
+              {org.logoSrc ? (
+                <OptimizedMedia
+                  src={org.logoSrc}
+                  alt={org.name}
+                  widths={[200, 400]}
+                  sizes="180px"
+                  class="max-h-9 w-auto object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-[var(--duration-base)]"
+                />
+              ) : (
+                <span class="font-display text-sm font-semibold text-[#2E1B4E]/80 group-hover:text-[var(--color-brand-primary)] transition-colors">
+                  {org.name}
+                </span>
+              )}
+              <span class="text-[11px] text-[var(--color-brand-primary)]">{org.sector}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Ready to work together?"
+    subtext="Tell us about your organisation and the report, deck, or campaign you need brought to life."
+    ctaLabel="Get Started"
+    ctaTo="/contact"
+  />
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — LandDeck"
+  description="The page you requested could not be found on LandDeck."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="bg-[var(--color-bg-primary)] py-24 sm:py-32 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site max-w-2xl space-y-6">
+      <p class="eyebrow-label">404 &middot; Page Not Found</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]">
+        We couldn&apos;t find that page.
+      </h1>
+      <p class="body-copy leading-relaxed">
+        The link may have moved or the URL may contain a typo. Explore our recent work or head back to the homepage.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="/" class="btn-primary">
+          Back to Home <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/work" class="btn-secondary">
+          Explore Our Work
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

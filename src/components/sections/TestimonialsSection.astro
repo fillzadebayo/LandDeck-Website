@@ -1,0 +1,29 @@
+---
+import { TESTIMONIALS_DATA } from '../../data/testimonials';
+---
+
+<div class="space-y-10">
+  <div class="space-y-2">
+    <p class="eyebrow-text">
+      What Our Clients Say
+    </p>
+    <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+      Trusted by teams who care about clarity.
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    {
+      TESTIMONIALS_DATA.map((item) => (
+        <blockquote class="pb-6 border-b-2 border-[var(--color-brand-primary)] flex flex-col justify-between gap-6">
+          <p class="body-copy leading-[1.6]">
+            &ldquo;{item.quote}&rdquo;
+          </p>
+          <footer class="text-xs font-medium tracking-[var(--tracking-ui)] text-[var(--color-brand-primary)]">
+            &mdash; {item.attribution}
+          </footer>
+        </blockquote>
+      ))
+    }
+  </div>
+</div>

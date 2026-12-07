@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InsightCard from '../../components/ui/InsightCard.astro';
+import ArticleModal from '../../components/ui/ArticleModal.astro';
+import NewsletterForm from '../../components/forms/NewsletterForm.astro';
+import BottomCta from '../../components/global/BottomCta.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const insights = (await getCollection('insights')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', ...Array.from(new Set(insights.map((entry) => entry.data.category)))];
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Insights', path: '/insights' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Insights — Design, Data Visualisation & Impact | LandDeck"
+  description="Field notes on impact report design, policy presentation structure, data visualisation craft, and NGO communications from LandDeck Studio."
+  canonicalPath="/insights"
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-12 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      <div class="max-w-3xl space-y-4">
+        <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">Insights</p>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Thinking out loud on design, data, and impact.
+        </h1>
+        <p class="body-copy leading-relaxed max-w-2xl">
+          We write about what we see in the field — what makes impact communication work, what
+          most organisations get wrong, and how to do better. Published twice a month. No fluff.
+        </p>
+      </div>
+
+      {/* Category Filter */}
+      <div
+        id="insights-filter-tabs"
+        class="flex flex-wrap items-center gap-2 pt-2"
+        role="tablist"
+        aria-label="Filter insights by topic"
+      >
+        {
+          categories.map((cat, idx) => {
+            const active = idx === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                data-insight-filter={cat}
+                aria-selected={active ? 'true' : 'false'}
+                class={`px-4 py-2 text-xs sm:text-sm font-medium rounded-[var(--radius-button)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-[var(--color-brand-primary)] text-white'
+                    : 'bg-[var(--color-bg-surface)] text-[var(--color-brand-primary)] border border-[var(--color-border-hairline)] hover:border-[var(--color-brand-secondary)]'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Posts Grid */}
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-20 border-b border-[var(--color-border-hairline)]">
+    <div id="insights-grid" class="container-site grid grid-cols-1 md:grid-cols-2 gap-10">
+      {
+        insights.map((entry) => (
+          <InsightCard
+            slug={entry.data.slug}
+            category={entry.data.category}
+            title={entry.data.title}
+            excerpt={entry.data.excerpt}
+            imageSrc={entry.data.imageSrc}
+            imageAlt={entry.data.imageAlt}
+            aspectClass="aspect-[16/9]"
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Newsletter Sign-Up Strip */}
+  <section class="bg-[var(--color-bg-primary)] py-20">
+    <div class="container-site">
+      <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-2">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+            Get one insight on impact design, every two weeks.
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--color-brand-primary)] leading-relaxed">
+            No fluff. Just practical thinking on visual communication for NGOs, policy
+            organisations, and development sector communicators. Unsubscribe any time.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <NewsletterForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Have a report or dataset to communicate?"
+    subtext="Share your brief with us and we'll respond within 24 hours on business days."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+  />
+
+  <ArticleModal />
+</BaseLayout>
+
+<script>
+  const tabsRoot = document.getElementById('insights-filter-tabs');
+  const grid = document.getElementById('insights-grid');
+
+  if (tabsRoot && grid) {
+    const tabs = Array.from(tabsRoot.querySelectorAll<HTMLButtonElement>('[data-insight-filter]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-insight-card]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.insightFilter || 'All';
+
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.classList.toggle('bg-[var(--color-brand-primary)]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-[var(--color-bg-surface)]', !active);
+          btn.classList.toggle('text-[var(--color-brand-primary)]', !active);
+          btn.classList.toggle('border', !active);
+          btn.classList.toggle('border-[var(--color-border-hairline)]', !active);
+        });
+
+        cards.forEach((card) => {
+          const visible = selected === 'All' || card.dataset.category === selected;
+          card.hidden = !visible;
+        });
+      });
+    });
+  }
+</script>

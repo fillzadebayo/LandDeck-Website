@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import { SITE_CONFIG } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Contact & Start a Project — LandDeck"
+  description="Start an impact report, policy deck, data visualisation, or campaign project with LandDeck Studio. Based in Abuja and working globally."
+  canonicalPath="/contact"
+  schemas={schemas}
+>
+  {/* Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-14 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-4">
+      <p class="text-xs sm:text-sm font-medium text-[var(--color-brand-secondary)]">
+        Contact &amp; Get Started
+      </p>
+      <h1
+        class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)] max-w-3xl"
+        style="text-wrap: balance;"
+      >
+        Let&apos;s make something worth reading.
+      </h1>
+      <p class="body-copy leading-relaxed max-w-2xl">
+        We work with NGOs, think tanks, policy organisations, foundations, and international
+        development bodies. If you have a report, brief, deck, or dataset that needs to
+        communicate — we would like to help.
+      </p>
+    </div>
+  </section>
+
+  {/* Main Contact Grid */}
+  <section class="bg-[var(--color-bg-surface)] py-16 sm:py-24">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-7 space-y-8">
+        <ContactForm />
+
+        <p class="text-xs sm:text-sm text-[var(--color-brand-primary)] leading-relaxed bg-white border border-[var(--color-border-hairline)] p-6">
+          LandDeck works on a project-by-project basis and through ongoing retainer agreements.
+          We take on a limited number of new clients per month to protect delivery quality. If
+          your timeline is urgent, please mention it in your brief.
+        </p>
+      </div>
+
+      {/* Direct Contact Details */}
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="bg-white border border-[var(--color-border-hairline)] p-7 sm:p-9 space-y-6">
+          <div class="space-y-1">
+            <p class="text-xs font-medium text-[var(--color-brand-secondary)]">Direct Contact Details</p>
+            <h2 class="font-display text-2xl font-semibold text-[var(--color-brand-primary)]">
+              Prefer to reach out directly?
+            </h2>
+          </div>
+
+          <dl class="divide-y divide-[var(--color-border-hairline)] text-sm">
+            <div class="py-4 space-y-1">
+              <dt class="text-xs text-[var(--color-brand-primary)]">Email</dt>
+              <dd class="font-medium text-[var(--color-brand-primary)]">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  class="hover:text-[var(--color-brand-accent)] transition-colors break-all"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </dd>
+            </div>
+
+            <div class="py-4 space-y-1">
+              <dt class="text-xs text-[var(--color-brand-primary)]">Phone / WhatsApp</dt>
+              <dd class="font-medium font-mono tabular-nums text-[var(--color-brand-primary)]">
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  class="hover:text-[var(--color-brand-accent)] transition-colors"
+                >
+                  {SITE_CONFIG.phone}
+                </a>
+              </dd>
+            </div>
+
+            <div class="py-4 space-y-1">
+              <dt class="text-xs text-[var(--color-brand-primary)]">Location</dt>
+              <dd class="font-medium text-[var(--color-brand-primary)]">
+                {SITE_CONFIG.locationSummary}
+              </dd>
+            </div>
+
+            <div class="pt-4 space-y-1">
+              <dt class="text-xs text-[var(--color-brand-primary)]">Response time</dt>
+              <dd class="font-medium text-[var(--color-brand-primary)]">
+                {SITE_CONFIG.responseTime}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+{
+  "order": 3,
+  "slug": "policy-deck-decision-makers",
+  "category": "Policy Decks",
+  "title": "What makes a policy deck actually get read by decision-makers",
+  "excerpt": "A policy deck is not a research paper with better fonts. The rules of attention, persuasion, and visual clarity are completely different. Here is what we have learned from designing 70+ sessions for Nigeria's leading energy policy forum.",
+  "readTime": "5 min read",
+  "publishedDate": "January 2026",
+  "featured": true,
+  "imageSrc": "/src/assets/images/work_snapshot_policy_deck_1796638786154.jpg",
+  "imageAlt": "Policy strategists reviewing a structured presentation deck",
+  "sections": [
+    {
+      "heading": "Design for the ten-minute window",
+      "body": "Ministers, regulators, and foundation directors rarely read a briefing deck from cover to cover in isolation. Across 70+ Power Dialogue policy sessions, the decks that shaped real debate answered one essential question per slide."
+    },
+    {
+      "heading": "Separate spoken context from visual proof",
+      "body": "Cramming 180 words onto a slide forces audiences to read instead of listen. Moving narrative nuance into speaker notes while keeping the slide focused on one assertion and one supporting chart creates immediate executive clarity."
+    }
+  ],
+  "keyTakeaway": "Every policy slide should answer one question: what must the decision-maker believe before moving on?"
+}

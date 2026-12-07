@@ -1,0 +1,304 @@
+---
+const NEED_OPTIONS = [
+  'Impact Report or Annual Report',
+  'Policy Deck or Research Brief',
+  'Data Visualisation or Infographic',
+  'Pitch Deck or Funding Proposal',
+  'Brochure or Editorial Design',
+  'Campaign Visuals',
+  "Not sure yet — let's talk",
+];
+
+const TIMELINE_OPTIONS = [
+  'Flexible — no fixed deadline',
+  'Within 4 weeks',
+  'Within 2 weeks',
+  "Urgent / Rush — let's discuss",
+];
+---
+
+<div class="bg-white border border-[var(--color-border-hairline)] p-7 sm:p-10">
+  {/* Confirmation View */}
+  <div id="contact-confirmation" hidden class="space-y-6 py-4" aria-live="polite">
+    <div class="flex items-start gap-3">
+      <svg
+        class="w-6 h-6 text-[var(--color-brand-secondary)] shrink-0 mt-0.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+      <div class="space-y-2">
+        <h2 class="font-display text-2xl font-semibold text-[var(--color-brand-primary)]">
+          Project brief received.
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--color-brand-primary)] leading-relaxed">
+          Thank you, <strong id="confirm-name" class="text-[var(--color-brand-primary)]"></strong>.
+          We&apos;ve logged your brief for{' '}
+          <strong id="confirm-org" class="text-[var(--color-brand-primary)]"></strong>{' '}
+          (<span id="confirm-need-inline"></span>) and will respond to{' '}
+          <span id="confirm-email" class="text-[var(--color-brand-primary)] underline"></span>{' '}
+          within 24 hours on business days.
+        </p>
+      </div>
+    </div>
+
+    <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-5 text-sm text-[var(--color-brand-primary)] space-y-1.5">
+      <p>
+        <span class="font-medium text-[var(--color-brand-primary)]">Requested deliverable:</span>{' '}
+        <span id="confirm-need"></span>
+      </p>
+      <p>
+        <span class="font-medium text-[var(--color-brand-primary)]">Timeline:</span>{' '}
+        <span id="confirm-timeline"></span>
+      </p>
+    </div>
+
+    <button
+      type="button"
+      id="contact-reset-btn"
+      class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors cursor-pointer"
+    >
+      Send Another Brief
+    </button>
+  </div>
+
+  {/* Brief Form */}
+  <form id="contact-brief-form" novalidate class="space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="space-y-2">
+        <label for="contact-name" class="block text-sm font-medium text-[var(--color-brand-primary)]">
+          Your name
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          aria-describedby="error-contact-name"
+          class="w-full px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+        />
+        <p id="error-contact-name" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+      </div>
+
+      <div class="space-y-2">
+        <label
+          for="contact-organisation"
+          class="block text-sm font-medium text-[var(--color-brand-primary)]"
+        >
+          Organisation name
+        </label>
+        <input
+          id="contact-organisation"
+          name="organisation"
+          type="text"
+          autocomplete="organization"
+          required
+          aria-describedby="error-contact-organisation"
+          class="w-full px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+        />
+        <p id="error-contact-organisation" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <label for="contact-email" class="block text-sm font-medium text-[var(--color-brand-primary)]">
+        Email address
+      </label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        aria-describedby="error-contact-email"
+        class="w-full px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+      />
+      <p id="error-contact-email" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="space-y-2">
+        <label for="contact-need" class="block text-sm font-medium text-[var(--color-brand-primary)]">
+          What do you need?
+        </label>
+        <select
+          id="contact-need"
+          name="need"
+          required
+          aria-describedby="error-contact-need"
+          class="w-full px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+        >
+          <option value="">Select an option</option>
+          {NEED_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
+        </select>
+        <p id="error-contact-need" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+      </div>
+
+      <div class="space-y-2">
+        <label for="contact-timeline" class="block text-sm font-medium text-[var(--color-brand-primary)]">
+          What is your timeline?
+        </label>
+        <select
+          id="contact-timeline"
+          name="timeline"
+          required
+          aria-describedby="error-contact-timeline"
+          class="w-full px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+        >
+          <option value="">Select timeline</option>
+          {TIMELINE_OPTIONS.map((opt) => <option value={opt}>{opt}</option>)}
+        </select>
+        <p id="error-contact-timeline" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <label for="contact-details" class="block text-sm font-medium text-[var(--color-brand-primary)]">
+        Tell us about your project
+      </label>
+      <textarea
+        id="contact-details"
+        name="details"
+        rows={5}
+        required
+        aria-describedby="error-contact-details"
+        placeholder="What are you working on? Who is the audience? What do you need the design to do?"
+        class="w-full px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] placeholder:text-[var(--color-text-muted)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+      ></textarea>
+      <p id="error-contact-details" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+    </div>
+
+    <div class="pt-2">
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+      >
+        Send Project Brief <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('contact-brief-form') as HTMLFormElement | null;
+  const confirmation = document.getElementById('contact-confirmation');
+  const resetBtn = document.getElementById('contact-reset-btn');
+
+  if (form && confirmation) {
+    const fieldConfigs = [
+      {
+        inputId: 'contact-name',
+        errorId: 'error-contact-name',
+        validate: (val: string) => (val.trim() ? '' : 'Please enter your name.'),
+      },
+      {
+        inputId: 'contact-organisation',
+        errorId: 'error-contact-organisation',
+        validate: (val: string) => (val.trim() ? '' : 'Please enter your organisation name.'),
+      },
+      {
+        inputId: 'contact-email',
+        errorId: 'error-contact-email',
+        validate: (val: string) =>
+          val.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
+            ? ''
+            : 'Please enter a valid email address.',
+      },
+      {
+        inputId: 'contact-need',
+        errorId: 'error-contact-need',
+        validate: (val: string) => (val ? '' : 'Please select what you need.'),
+      },
+      {
+        inputId: 'contact-timeline',
+        errorId: 'error-contact-timeline',
+        validate: (val: string) => (val ? '' : 'Please select your timeline.'),
+      },
+      {
+        inputId: 'contact-details',
+        errorId: 'error-contact-details',
+        validate: (val: string) =>
+          val.trim().length >= 10
+            ? ''
+            : 'Please share a brief overview of your project (at least 10 characters).',
+      },
+    ];
+
+    fieldConfigs.forEach(({ inputId, errorId }) => {
+      const input = document.getElementById(inputId);
+      const errEl = document.getElementById(errorId);
+      input?.addEventListener('input', () => {
+        if (errEl && !errEl.hidden) {
+          errEl.hidden = true;
+          errEl.textContent = '';
+          input.removeAttribute('aria-invalid');
+        }
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstInvalid: HTMLElement | null = null;
+      let hasError = false;
+
+      for (const { inputId, errorId, validate } of fieldConfigs) {
+        const input = document.getElementById(inputId) as
+          | HTMLInputElement
+          | HTMLSelectElement
+          | HTMLTextAreaElement
+          | null;
+        const errEl = document.getElementById(errorId);
+        if (!input || !errEl) continue;
+
+        const message = validate(input.value);
+        if (message) {
+          hasError = true;
+          errEl.textContent = message;
+          errEl.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = input;
+        } else {
+          errEl.textContent = '';
+          errEl.hidden = true;
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      if (hasError) {
+        firstInvalid?.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const setConfirm = (id: string, key: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(data.get(key) || '').trim();
+      };
+
+      setConfirm('confirm-name', 'name');
+      setConfirm('confirm-org', 'organisation');
+      setConfirm('confirm-need-inline', 'need');
+      setConfirm('confirm-need', 'need');
+      setConfirm('confirm-email', 'email');
+      setConfirm('confirm-timeline', 'timeline');
+
+      form.reset();
+      form.hidden = true;
+      confirmation.hidden = false;
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      confirmation.hidden = true;
+      form.hidden = false;
+      (document.getElementById('contact-name') as HTMLElement | null)?.focus();
+    });
+  }
+</script>

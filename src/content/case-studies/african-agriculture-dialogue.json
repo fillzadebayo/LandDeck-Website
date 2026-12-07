@@ -1,0 +1,54 @@
+{
+  "order": 5,
+  "slug": "african-agriculture-dialogue-event-branding-and-communications",
+  "date": "October 2025",
+  "client": "African Agriculture Dialogue",
+  "title": "African Agriculture Dialogue, Event Branding & Communications",
+  "serviceTag": "Event Branding & Communications",
+  "categories": [
+    "Identity & Events",
+    "Digital & Campaigns"
+  ],
+  "overview": "A full-scale event branding and visual communication project for the African Agriculture Dialogue, delivered through InsightOut.",
+  "outcome": "Created a cohesive event identity and communication system that carried the Dialogue across its promotional, digital and physical touchpoints.",
+  "sector": "Agriculture Policy & Convenings",
+  "visualType": "aad-event",
+  "thumbnailSrc": "/assets/aistudio/african_dialogue_053e6ebf.jpg",
+  "heroImage": "/assets/aistudio/african_dialogue_053e6ebf.jpg",
+  "heroAlt": "African Agriculture Dialogue cohesive event identity and communication system",
+  "heroLead": "A unified event brand and communication system carrying a high-level agricultural convening across stage, print, and digital channels.",
+  "shortSummary": "Cohesive event identity across promotional, digital, and physical dialogue touchpoints.",
+  "deliverables": [
+    "Full-Scale Event Brand Identity",
+    "Promotional & Digital Touchpoints",
+    "Physical Venue Signage & Print Materials"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "callout",
+      "eyebrow": "Cohesive convening identity",
+      "statement": "From speaker announcements to plenary signage, every touchpoint spoke the same visual language.",
+      "body": "High-level policy convenings require speed and visual discipline across dozens of deliverables. Working alongside InsightOut, we built a modular event design system ready for rapid speaker rollouts and venue production."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/src/assets/images/work_snapshot_pitch_workshop_1796638786915.jpg",
+          "alt": "Programme booklet and briefing collateral planning",
+          "caption": "Delegate briefing materials and printed dialogue programmes."
+        },
+        {
+          "src": "/src/assets/images/editorial_report_craft_1796637780057.jpg",
+          "alt": "Print proofing and editorial layout refinement",
+          "caption": "Typography and print production proofing for physical touchpoints."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "eyebrow": "End-to-end delivery",
+      "statement": "Consistent visual authority across social promotion, digital passes, and physical event spaces."
+    }
+  ]
+}

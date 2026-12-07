@@ -1,0 +1,76 @@
+<div id="newsletter-widget">
+  <div
+    id="newsletter-success"
+    hidden
+    class="bg-white border border-[var(--color-border-hairline)] p-5 space-y-1"
+    aria-live="polite"
+  >
+    <p class="font-display text-sm font-semibold text-[var(--color-brand-primary)]">
+      You&apos;re subscribed.
+    </p>
+    <p class="text-sm text-[var(--color-brand-primary)]">
+      Thank you — look out for our next biweekly field note in your inbox.
+    </p>
+  </div>
+
+  <form id="newsletter-form" novalidate class="space-y-2">
+    <div class="flex flex-col sm:flex-row gap-3">
+      <label for="newsletter-email" class="sr-only">
+        Your email address
+      </label>
+      <input
+        id="newsletter-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        aria-describedby="newsletter-error"
+        placeholder="Your email address"
+        class="flex-1 px-4 py-3 text-sm bg-white border border-[var(--color-border-hairline)] text-[var(--color-brand-primary)] placeholder:text-[var(--color-text-muted)] rounded-[var(--radius-button)] focus:outline-none focus:border-[var(--color-brand-secondary)]"
+      />
+      <button
+        type="submit"
+        class="px-6 py-3 text-sm font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        Subscribe
+      </button>
+    </div>
+    <p id="newsletter-error" hidden class="text-xs text-[var(--color-brand-accent)] font-medium" role="alert"></p>
+  </form>
+</div>
+
+<script>
+  const nlForm = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const nlInput = document.getElementById('newsletter-email') as HTMLInputElement | null;
+  const nlError = document.getElementById('newsletter-error');
+  const nlSuccess = document.getElementById('newsletter-success');
+
+  if (nlForm && nlInput && nlError && nlSuccess) {
+    nlInput.addEventListener('input', () => {
+      if (!nlError.hidden) {
+        nlError.hidden = true;
+        nlError.textContent = '';
+        nlInput.removeAttribute('aria-invalid');
+      }
+    });
+
+    nlForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const trimmed = nlInput.value.trim();
+      if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+        nlError.textContent = 'Please enter a valid email address.';
+        nlError.hidden = false;
+        nlInput.setAttribute('aria-invalid', 'true');
+        nlInput.focus();
+        return;
+      }
+
+      nlError.hidden = true;
+      nlError.textContent = '';
+      nlInput.removeAttribute('aria-invalid');
+      nlForm.reset();
+      nlForm.hidden = true;
+      nlSuccess.hidden = false;
+    });
+  }
+</script>

@@ -1,0 +1,150 @@
+/* ==========================================================================
+   LandDeck Design System — Centralised Design Tokens
+   Preserve exact brand colours, Inter typography scale, kerning, spacing,
+   and layout tokens across every Astro layout, page, and component.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOURS
+     ------------------------------------------------------------------------ */
+  /* Brand Palette */
+  --color-brand-primary: #2e1b4e;       /* Deep Plum: primary ink, headings, CTAs */
+  --color-brand-dark: #1d1034;          /* Deep Indigo: footer, scrims, dark surfaces */
+  --color-brand-secondary: #7f5ca7;     /* Soft Violet: eyebrows, links, hover fills */
+  --color-brand-accent: #cc58a1;        /* Magenta Accent: highlights, read-more, nav rule */
+
+  /* Backgrounds & Surfaces */
+  --color-bg-primary: #ffffff;          /* Main canvas */
+  --color-bg-surface: #f9f8fb;          /* Soft lavender alternating bands */
+  --color-bg-subtle: #f3f2f5;           /* Subtle secondary button background */
+  --color-bg-hover: #f5f2f8;            /* Soft hover tint on cards & tiles */
+  --color-bg-dark-media: #1f1f21;       /* Neutral dark media frame backdrop */
+
+  /* Text Hierarchy */
+  --color-text-primary: #2e1b4e;        /* All headlines & standard body text */
+  --color-text-secondary: #2e1b4e;
+  --color-text-muted: #756d84;          /* Input placeholders & subtle metadata */
+  --color-text-link: #7f5ca7;           /* Primary inline links */
+  --color-text-link-hover: #cc58a1;     /* Hover state for text links */
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --color-text-on-dark-subtle: rgba(255, 255, 255, 0.65);
+
+  /* Borders & Dividers */
+  --color-border-hairline: #eae6f0;
+  --color-border-subtle: #e6e2ee;
+  --color-border-strong: #2e1b4e;
+  --color-border-on-dark: rgba(255, 255, 255, 0.1);
+
+  /* Interactive States */
+  --color-btn-primary-bg: #2e1b4e;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-hover-bg: #7f5ca7;
+  --color-btn-secondary-bg: #f3f2f5;
+  --color-btn-secondary-text: #2e1b4e;
+  --color-btn-secondary-hover-bg: #ffffff;
+  --color-focus-ring: #7f5ca7;
+  --color-selection-bg: rgba(127, 92, 167, 0.2);
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY
+     ------------------------------------------------------------------------ */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;                   /* 12px — eyebrows, meta labels */
+  --text-sm: 0.875rem;                  /* 14px — secondary UI & links */
+  --text-body: 0.9375rem;               /* 15px — standard body copy */
+  --text-base: 1rem;                    /* 16px */
+  --text-lg: 1.125rem;                  /* 18px */
+  --text-xl: 1.25rem;                   /* 20px */
+  --text-2xl: 1.5rem;                   /* 24px */
+  --text-3xl: 1.875rem;                 /* 30px */
+  --text-4xl: 2.25rem;                  /* 36px */
+  --text-5xl: 3rem;                     /* 48px */
+  --text-display-lg: 3.5rem;            /* 56px — page intros */
+  --text-hero-desktop: 4.75rem;         /* 76px — hero H1 */
+
+  /* Tracking (Kerning) */
+  --tracking-display: -0.075em;         /* -75‰ semibold headlines */
+  --tracking-body: -0.05em;             /* -50‰ 15px light body */
+  --tracking-ui: -0.03em;               /* UI links & buttons */
+  --tracking-eyebrow: 0.02em;           /* Uppercase micro labels */
+
+  /* Line Heights */
+  --leading-hero: 1.01;
+  --leading-display: 1.04;
+  --leading-heading: 1.12;
+  --leading-body: 1.55;
+  --leading-relaxed: 1.65;
+
+  /* ------------------------------------------------------------------------
+     3. SPACING & LAYOUT
+     ------------------------------------------------------------------------ */
+  --container-max-width: 80rem;         /* 1280px (max-w-7xl) */
+  --container-px-mobile: 1.5rem;        /* 24px */
+  --container-px-desktop: 2rem;         /* 32px */
+  --header-height: 4rem;                /* 64px */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+
+  --section-py-sm: 4rem;
+  --section-py-md: 5rem;
+  --section-py-lg: 7rem;
+
+  --grid-gap-sm: 1.5rem;
+  --grid-gap-md: 1.75rem;
+  --grid-gap-lg: 2.5rem;
+
+  /* Breakpoint References (CSS reference only; media queries use exact values) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* ------------------------------------------------------------------------
+     4. RADII, BORDERS, SHADOWS, TRANSITIONS & Z-INDEX
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-button: 3px;
+  --radius-card: 0.75rem;               /* 12px (accordion cards) */
+  --radius-pill: 9999px;
+
+  --border-width-hairline: 1px;
+  --border-width-accent: 2px;
+
+  --shadow-modal: 0 20px 25px -5px rgba(29, 16, 52, 0.16),
+    0 8px 10px -6px rgba(29, 16, 52, 0.1);
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-media: 500ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-base: 1;
+  --z-header: 40;
+  --z-modal: 50;
+}

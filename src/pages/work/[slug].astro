@@ -1,0 +1,318 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OptimizedMedia from '../../components/ui/OptimizedMedia.astro';
+import CaseStudyCard from '../../components/ui/CaseStudyCard.astro';
+import BottomCta from '../../components/global/BottomCta.astro';
+import { buildBreadcrumbSchema, buildCreativeWorkSchema } from '../../utils/seo';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('case-studies')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      project: entry.data,
+      relatedProjects: entries
+        .filter((other) => other.data.slug !== entry.data.slug)
+        .map((other) => other.data),
+    },
+  }));
+}
+
+const { project, relatedProjects } = Astro.props;
+const pathname = `/work/${project.slug}`;
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Work', path: '/work' },
+      { name: project.client, path: pathname },
+    ],
+    Astro.site
+  ),
+  buildCreativeWorkSchema(
+    {
+      title: project.title,
+      description: project.heroLead,
+      pathname,
+      image: project.heroImage,
+      client: project.client,
+      sector: project.sector,
+      date: project.date,
+      deliverables: project.deliverables,
+    },
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title={`${project.title} — LandDeck`}
+  description={project.heroLead}
+  canonicalPath={pathname}
+  ogImage={project.heroImage}
+  schemas={schemas}
+>
+  <article class="bg-[var(--color-bg-primary)]">
+    {/* 1. CLEAN EDITORIAL HEADER */}
+    <header class="container-site pt-10 sm:pt-16 pb-10 sm:pb-14">
+      <div class="mb-8">
+        <a
+          href="/work"
+          class="inline-flex items-center gap-2 text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          All projects
+        </a>
+      </div>
+
+      <div class="space-y-6 max-w-5xl">
+        <p class="eyebrow-label">
+          {project.client} &middot; {project.serviceTag}
+        </p>
+
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[4.25rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-hero)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          {project.title}
+        </h1>
+
+        <p class="text-lg sm:text-xl lg:text-[1.375rem] font-light tracking-[var(--tracking-body)] leading-[1.45] text-[var(--color-brand-primary)] max-w-3xl">
+          {project.heroLead}
+        </p>
+      </div>
+    </header>
+
+    {/* 2. HERO PROJECT PHOTOGRAPH */}
+    <section class="container-site">
+      <div class="aspect-[16/10] sm:aspect-[16/9] bg-[var(--color-bg-surface)] overflow-hidden">
+        <OptimizedMedia
+          src={project.heroImage}
+          alt={project.heroAlt}
+          eager={true}
+          widths={[800, 1440, 2000]}
+          sizes="(max-width: 768px) 100vw, 1280px"
+          class="w-full h-full object-cover object-center block"
+        />
+      </div>
+    </section>
+
+    {/* 3. PROJECT CONTEXT, DELIVERABLES & OUTCOME */}
+    <section class="container-site py-16 sm:py-24 border-b border-[var(--color-border-hairline)]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-4 space-y-8">
+          <div class="space-y-1.5">
+            <p class="eyebrow-label">Client</p>
+            <p class="body-copy">{project.client}</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="eyebrow-label">Sector</p>
+            <p class="body-copy">{project.sector}</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="eyebrow-label">Date</p>
+            <p class="body-copy">{project.date}</p>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-[var(--color-border-hairline)]">
+            <p class="eyebrow-label">What we delivered</p>
+            <ul class="space-y-1.5">
+              {
+                project.deliverables.map((item) => (
+                  <li class="body-copy leading-[1.45]">
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-10">
+          <div class="space-y-3">
+            <p class="eyebrow-label">Overview</p>
+            <p class="text-xl sm:text-2xl lg:text-[1.75rem] font-light tracking-[var(--tracking-body)] leading-[1.35] text-[var(--color-brand-primary)]">
+              {project.overview}
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-8 border-t border-[var(--color-border-hairline)]">
+            <p class="eyebrow-label">Outcome</p>
+            <p class="text-[15px] sm:text-[17px] font-light tracking-[var(--tracking-body)] leading-[1.6] text-[var(--color-brand-primary)] max-w-2xl">
+              {project.outcome}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 4. EDITORIAL IMAGES & BIG TEXT CALLOUTS */}
+    <section class="container-site py-16 sm:py-24 space-y-16 sm:space-y-24">
+      {
+        project.editorialBlocks.map((block) => {
+          if (block.type === 'image-full') {
+            return (
+              <figure class="space-y-3">
+                <div class="aspect-[16/10] sm:aspect-[16/9] bg-[var(--color-bg-surface)] overflow-hidden">
+                  <OptimizedMedia
+                    src={block.src}
+                    alt={block.alt}
+                    widths={[800, 1440, 2000]}
+                    sizes="(max-width: 768px) 100vw, 1280px"
+                    fallbackWidth={2000}
+                    fallbackHeight={1000}
+                    class="w-full h-full object-cover object-center block"
+                  />
+                </div>
+                {block.caption && (
+                  <figcaption class="text-[14px] font-light tracking-[-0.04em] text-[#2E1B4E]/80 max-w-2xl pt-1">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          }
+
+          if (block.type === 'image-pair') {
+            return (
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                {block.images.map((img) => (
+                  <figure class="space-y-3">
+                    <div class="aspect-[4/3] bg-[var(--color-bg-surface)] overflow-hidden">
+                      <OptimizedMedia
+                        src={img.src}
+                        alt={img.alt}
+                        widths={[600, 1200]}
+                        sizes="(max-width: 768px) 100vw, 620px"
+                        class="w-full h-full object-cover object-center block"
+                      />
+                    </div>
+                    {img.caption && (
+                      <figcaption class="text-[14px] font-light tracking-[-0.04em] text-[#2E1B4E]/80 pt-1">
+                        {img.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            );
+          }
+
+          return (
+            <div class="py-4 sm:py-8 lg:pl-[12%] max-w-5xl space-y-4">
+              {block.eyebrow && <p class="eyebrow-label">{block.eyebrow}</p>}
+              <h2
+                class="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-semibold tracking-[var(--tracking-display)] leading-[1.05] text-[var(--color-brand-primary)]"
+                style="text-wrap: balance;"
+              >
+                {block.statement}
+              </h2>
+              {block.body && (
+                <p class="body-copy leading-[1.6] max-w-2xl pt-1">
+                  {block.body}
+                </p>
+              )}
+            </div>
+          );
+        })
+      }
+    </section>
+
+    {/* 5. SEE MORE PROJECTS — 3 COLUMNS SCROLLABLE */}
+    <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-t border-[var(--color-border-hairline)]">
+      <div class="container-site space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div class="space-y-2">
+            <p class="eyebrow-label">More Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.06] text-[var(--color-brand-primary)]">
+              See more projects
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-4 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="more-projects-left"
+                aria-label="Scroll more projects left"
+                class="inline-flex items-center justify-center w-9 h-9 border border-[var(--color-border-hairline)] bg-white text-[#2E1B4E]/75 hover:text-[var(--color-brand-primary)] hover:border-[var(--color-brand-secondary)] transition-colors cursor-pointer"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="more-projects-right"
+                aria-label="Scroll more projects right"
+                class="inline-flex items-center justify-center w-9 h-9 border border-[var(--color-border-hairline)] bg-white text-[var(--color-brand-primary)] hover:text-[var(--color-brand-secondary)] hover:border-[var(--color-brand-secondary)] transition-colors cursor-pointer"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+            <a
+              href="/work"
+              class="text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors whitespace-nowrap shrink-0"
+            >
+              All projects <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div
+          id="more-projects-track"
+          class="flex gap-7 overflow-x-auto scroll-smooth pb-3 snap-x snap-mandatory"
+        >
+          {
+            relatedProjects.map((other) => (
+              <CaseStudyCard
+                slug={other.slug}
+                title={other.title}
+                shortSummary={other.shortSummary}
+                thumbnailSrc={other.thumbnailSrc}
+                client={other.client}
+                variant="carousel-3col"
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <BottomCta
+      headline="Have a story worth making clear?"
+      subtext="We partner with NGOs, policy bodies, and mission-driven teams to build reports, decks, and visual systems that move people."
+      ctaLabel="Start a Project"
+      ctaTo="/contact"
+    />
+  </article>
+</BaseLayout>
+
+<script>
+  const track = document.getElementById('more-projects-track');
+  const leftBtn = document.getElementById('more-projects-left');
+  const rightBtn = document.getElementById('more-projects-right');
+
+  if (track) {
+    const scrollMore = (dir: 'left' | 'right') => {
+      const width = track.clientWidth;
+      const offset = dir === 'left' ? -Math.max(width * 0.75, 340) : Math.max(width * 0.75, 340);
+      track.scrollBy({ left: offset, behavior: 'smooth' });
+    };
+
+    leftBtn?.addEventListener('click', () => scrollMore('left'));
+    rightBtn?.addEventListener('click', () => scrollMore('right'));
+  }
+</script>

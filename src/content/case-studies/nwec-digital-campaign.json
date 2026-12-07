@@ -1,0 +1,46 @@
+{
+  "order": 7,
+  "slug": "nigerian-wind-energy-council-digital-experience-and-campaign",
+  "date": "November 2025",
+  "client": "Nigerian Wind Energy Council",
+  "title": "Nigerian Wind Energy Council, Digital Experience & Campaign Communications",
+  "serviceTag": "Digital Experience & Campaign",
+  "categories": [
+    "Digital & Campaigns",
+    "Identity & Events"
+  ],
+  "overview": "A digital and visual communication project focused on strengthening NWEC’s online presence and communicating wind energy to a broader audience.",
+  "outcome": "Created a refreshed digital experience and cohesive campaign communication system that brought the Council’s 30 Days of Wind initiative to life across web, social media and short-form video.",
+  "sector": "Renewable Wind Energy",
+  "visualType": "nwec-wind",
+  "thumbnailSrc": "/assets/aistudio/NWEC_654effae.jpg",
+  "heroImage": "/assets/aistudio/NWEC_654effae.jpg",
+  "heroAlt": "Nigerian Wind Energy Council refreshed digital experience and 30 Days of Wind campaign",
+  "heroLead": "Bringing Nigeria’s wind energy conversation online through a refreshed digital presence and a 30-day multi-channel education campaign.",
+  "shortSummary": "Digital experience and 30 Days of Wind campaign across web, social, and short-form video.",
+  "deliverables": [
+    "Refreshed Digital Experience",
+    "30 Days of Wind Campaign System",
+    "Web, Social & Short-Form Video Assets"
+  ],
+  "editorialBlocks": [
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/Web_Gif__1__d17b0313.gif",
+      "alt": "Animated showcase of the Nigerian Wind Energy Council web experience across desktop and mobile",
+      "caption": "Responsive digital flagship built to establish institutional credibility and sector visibility."
+    },
+    {
+      "type": "callout",
+      "eyebrow": "30 Days of Wind",
+      "statement": "Turning an emerging renewable sector into an accessible daily story across web and social.",
+      "body": "Wind energy remained under-communicated within Nigeria’s clean power conversation. Our digital system paired clear web architecture with modular campaign frames and short-form motion storytelling."
+    },
+    {
+      "type": "image-full",
+      "src": "/src/assets/images/work_snapshot_campaign_shoot_1796638787344.jpg",
+      "alt": "Clean energy campaign visual review in studio",
+      "caption": "Multi-channel clean energy campaign visual coordination."
+    }
+  ]
+}

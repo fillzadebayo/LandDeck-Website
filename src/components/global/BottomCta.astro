@@ -1,0 +1,66 @@
+---
+import { SITE_CONFIG } from '../../config/site';
+import OptimizedMedia from '../ui/OptimizedMedia.astro';
+
+interface Props {
+  headline: string;
+  subtext: string;
+  ctaLabel?: string;
+  ctaTo?: string;
+  secondaryEmail?: boolean;
+}
+
+const {
+  headline,
+  subtext,
+  ctaLabel = 'Start a Project',
+  ctaTo = '/contact',
+  secondaryEmail = false,
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-[var(--color-brand-dark)] text-white">
+  <OptimizedMedia
+    src={SITE_CONFIG.ctaBgImage}
+    alt=""
+    ariaHidden={true}
+    widths={[800, 1440, 2000]}
+    sizes="100vw"
+    class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+  />
+  <div aria-hidden="true" class="absolute inset-0 bg-[#1D1034]/25 pointer-events-none"></div>
+
+  <div class="relative z-10 container-site py-20 md:py-24">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+      <div class="max-w-2xl space-y-4">
+        <h2
+          class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-white"
+          style="text-wrap: balance;"
+        >
+          {headline}
+        </h2>
+        <p class="text-[15px] font-light tracking-[var(--tracking-body)] text-white/95 leading-relaxed max-w-xl">
+          {subtext}
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 shrink-0">
+        <a
+          href={ctaTo}
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium bg-white text-[var(--color-brand-primary)] rounded-[var(--radius-button)] hover:bg-[var(--color-bg-surface)] transition-colors duration-[var(--duration-fast)] whitespace-nowrap shrink-0"
+        >
+          {ctaLabel} <span aria-hidden="true">&rarr;</span>
+        </a>
+        {
+          secondaryEmail && (
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              class="text-sm text-white/95 hover:text-white underline underline-offset-4 transition-colors"
+            >
+              or email us directly at {SITE_CONFIG.email}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

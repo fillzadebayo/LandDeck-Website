@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import CaseStudyCard from '../ui/CaseStudyCard.astro';
+
+const caseStudies = (await getCollection('case-studies')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<section class="bg-[var(--color-bg-surface)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+  <div class="container-site space-y-12">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <p class="eyebrow-text">
+          Selected Work
+        </p>
+        <h2
+          class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Work that has moved people, policy, and funding.
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            id="cases-scroll-left"
+            aria-label="Scroll case studies left"
+            class="inline-flex items-center justify-center w-9 h-9 border border-[var(--color-border-hairline)] bg-white text-[#2E1B4E]/75 hover:text-[var(--color-brand-primary)] hover:border-[var(--color-brand-secondary)] transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="cases-scroll-right"
+            aria-label="Scroll case studies right"
+            class="inline-flex items-center justify-center w-9 h-9 border border-[var(--color-border-hairline)] bg-white text-[var(--color-brand-primary)] hover:text-[var(--color-brand-secondary)] hover:border-[var(--color-brand-secondary)] transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+        <a
+          href="/work"
+          class="text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors whitespace-nowrap shrink-0"
+        >
+          See all projects <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <div
+      id="cases-scroll-track"
+      class="flex gap-8 overflow-x-auto scroll-smooth pb-3 snap-x snap-mandatory"
+    >
+      {
+        caseStudies.map((entry) => (
+          <CaseStudyCard
+            slug={entry.data.slug}
+            title={entry.data.title}
+            shortSummary={entry.data.shortSummary}
+            thumbnailSrc={entry.data.thumbnailSrc}
+            client={entry.data.client}
+            variant="carousel-2col"
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById('cases-scroll-track');
+  const leftBtn = document.getElementById('cases-scroll-left');
+  const rightBtn = document.getElementById('cases-scroll-right');
+
+  if (track) {
+    const scrollByStep = (dir: 'left' | 'right') => {
+      const width = track.clientWidth;
+      const offset = dir === 'left' ? -Math.max(width * 0.85, 360) : Math.max(width * 0.85, 360);
+      track.scrollBy({ left: offset, behavior: 'smooth' });
+    };
+
+    leftBtn?.addEventListener('click', () => scrollByStep('left'));
+    rightBtn?.addEventListener('click', () => scrollByStep('right'));
+  }
+</script>
