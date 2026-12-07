@@ -10,13 +10,17 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/blog'),
+      filter: (page) => !page.includes('/blog') && !page.includes('/process'),
     }),
   ],
   redirects: {
     '/blog': {
       status: 301,
       destination: '/insights',
+    },
+    '/process': {
+      status: 301,
+      destination: '/approach',
     },
   },
   server: {

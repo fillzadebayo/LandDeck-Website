@@ -41,7 +41,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Work', path: '/work' },
   { label: 'Services', path: '/services' },
   { label: 'About', path: '/about' },
-  { label: 'Process', path: '/process' },
+  { label: 'Approach', path: '/approach' },
   { label: 'Insights', path: '/insights' },
 ];
 
@@ -51,7 +51,7 @@ export const FOOTER_NAV_LINKS: NavLink[] = [
   { label: 'Services', path: '/services' },
   { label: 'Industries', path: '/industries' },
   { label: 'About', path: '/about' },
-  { label: 'Process', path: '/process' },
+  { label: 'Approach', path: '/approach' },
   { label: 'Insights', path: '/insights' },
   { label: 'Contact', path: '/contact' },
 ];

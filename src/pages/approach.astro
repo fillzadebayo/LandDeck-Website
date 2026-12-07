@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptimizedMedia from '../components/ui/OptimizedMedia.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import {
+  APPROACH_PILLARS,
+  CRAFT_STAGES,
+  THINKING_SHIFTS,
+  TURNAROUND_TIMES,
+} from '../data/approach';
+import { STUDIO_MEDIA } from '../utils/media';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Approach', path: '/approach' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="Our Approach — Strategic Thinking & Visual Communication | LandDeck"
+  description="How LandDeck thinks about visual communication: sense-making before layout, audience-first hierarchy, data that earns its place, and predictable delivery."
+  canonicalPath="/approach"
+  ogImage={STUDIO_MEDIA.dataViz}
+  schemas={schemas}
+>
+  {/* 1. Editorial Page Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="eyebrow-label">Our Approach</p>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Good communication begins long before a design file is opened.
+        </h1>
+        <p class="body-copy leading-relaxed max-w-2xl">
+          Most reports, policy decks, and infographics don&apos;t struggle because of aesthetics.
+          They struggle because nobody stepped back to clarify what needs to be said, who needs
+          to understand it, and what should change once they do.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/work" class="btn-primary">
+            See it in our work <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/services" class="btn-secondary">
+            What we do
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="aspect-[16/10] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
+          <OptimizedMedia
+            src={STUDIO_MEDIA.dataViz}
+            alt="Data hierarchy and visual communication planning at LandDeck"
+            eager={true}
+            highPriority={true}
+            widths={[480, 840]}
+            sizes="(max-width: 1024px) 100vw, 520px"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. Core Editorial Stance */}
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="eyebrow-label">How We Think About The Work</p>
+        <h2
+          class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.06] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Design isn&apos;t decoration at the end of a project. It is a way of thinking.
+        </h2>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5 body-copy leading-[var(--leading-relaxed)]">
+        <p>
+          When research, programme impact, or policy recommendations carry high stakes, treating
+          design purely as cosmetic formatting leaves value on the table. Tighter grids and
+          nicer colours cannot rescue a report without a clear takeaway or a deck whose core
+          argument gets buried under slide clutter.
+        </p>
+        <p>
+          Across every engagement, LandDeck treats visual communication as editorial
+          sense-making. We look for the thread that connects raw evidence to human consequence,
+          restructure dense material around decision-making moments, and build visual systems
+          that respect both the complexity of your work and the attention of your audience.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Four Pillars of How We Think */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-14">
+      <div class="max-w-2xl space-y-3">
+        <p class="eyebrow-label">Four Principles</p>
+        <h2
+          class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          What guides every brief we take on.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {
+          APPROACH_PILLARS.map((pillar) => (
+            <article class="p-8 sm:p-10 bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] flex flex-col justify-between gap-8 hover:bg-[var(--color-bg-hover)] transition-colors duration-[var(--duration-base)]">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-4 border-b border-[var(--color-border-hairline)] pb-4">
+                  <span class="eyebrow-label">{pillar.eyebrow}</span>
+                  <span class="font-mono text-sm font-medium text-[var(--color-brand-secondary)] tabular-nums">
+                    {pillar.number}
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-[var(--tracking-display)] leading-[1.12] text-[var(--color-brand-primary)]">
+                  {pillar.title}
+                </h3>
+                <p class="body-copy leading-[1.6]">
+                  {pillar.perspective}
+                </p>
+              </div>
+
+              <div class="pt-5 border-t border-[var(--color-border-hairline)] space-y-1.5">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--color-brand-accent)]">
+                  What this looks like in practice
+                </p>
+                <p class="text-sm leading-relaxed text-[var(--color-brand-primary)]">
+                  {pillar.inPractice}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 4. Thinking Shifts — Conventional vs. LandDeck */}
+  <section class="bg-[var(--color-brand-dark)] text-white py-20 sm:py-24 border-b border-[var(--color-border-on-dark)]">
+    <div class="container-site space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7 space-y-3">
+          <p class="text-xs font-medium uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-brand-accent)]">
+            The Shift in Thinking
+          </p>
+          <h2
+            class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-white"
+            style="text-wrap: balance;"
+          >
+            Why organisations bring us complex work — not just finished copy.
+          </h2>
+        </div>
+        <p class="lg:col-span-5 text-[15px] font-light tracking-[var(--tracking-body)] text-white/80 leading-relaxed">
+          Changing the outcome of a publication starts with changing the questions asked at the
+          beginning.
+        </p>
+      </div>
+
+      <div class="divide-y divide-[var(--color-border-on-dark)] border-t border-b border-[var(--color-border-on-dark)]">
+        {
+          THINKING_SHIFTS.map((shift) => (
+            <div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div class="lg:col-span-3">
+                <p class="font-display text-lg font-semibold text-white">
+                  {shift.label}
+                </p>
+              </div>
+              <div class="lg:col-span-4 space-y-1.5">
+                <p class="text-[11px] uppercase tracking-[0.06em] text-white/60">
+                  Typical Brief Approach
+                </p>
+                <p class="text-sm font-light text-white/80 leading-relaxed">
+                  {shift.conventional}
+                </p>
+              </div>
+              <div class="lg:col-span-5 space-y-1.5 lg:border-l lg:border-[var(--color-border-on-dark)] lg:pl-8">
+                <p class="text-[11px] uppercase tracking-[0.06em] text-[var(--color-brand-accent)]">
+                  The LandDeck Approach
+                </p>
+                <p class="text-sm font-normal text-white leading-relaxed">
+                  {shift.landdeck}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 5. From Thinking to Craft — Interactive Progression + Photography */}
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+        <div class="lg:col-span-7 space-y-3">
+          <p class="eyebrow-label">From Thinking To Execution</p>
+          <h2
+            class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]"
+            style="text-wrap: balance;"
+          >
+            Five intentional stages built around tight deadlines and multiple voices.
+          </h2>
+          <p class="body-copy leading-relaxed max-w-2xl">
+            Every stage is structured around the realities of policy, development, and research
+            teams: evolving datasets, technical reviewers, and non-negotiable launch dates.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="aspect-[4/3] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+            <OptimizedMedia
+              src={STUDIO_MEDIA.pitchWorkshop}
+              alt="Collaborative framing session for strategic decks"
+              widths={[320, 600]}
+              sizes="(max-width: 1024px) 50vw, 260px"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="aspect-[4/3] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
+            <OptimizedMedia
+              src={STUDIO_MEDIA.policyDeck}
+              alt="Structured policy deck typography and chart refinement"
+              widths={[320, 600]}
+              sizes="(max-width: 1024px) 50vw, 260px"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="divide-y divide-[var(--color-border-hairline)] border-t border-b border-[var(--color-border-hairline)] bg-white">
+        {
+          CRAFT_STAGES.map((stage) => (
+            <div class="p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start hover:bg-[var(--color-bg-surface)] transition-colors duration-[var(--duration-base)]">
+              <div class="lg:col-span-4 flex items-baseline gap-4">
+                <span class="font-mono text-2xl font-semibold text-[var(--color-brand-secondary)] tabular-nums shrink-0">
+                  {stage.number}
+                </span>
+                <div>
+                  <p class="eyebrow-label">{stage.label}</p>
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] mt-1">
+                    {stage.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p class="lg:col-span-5 body-copy leading-relaxed">
+                {stage.thinking}
+              </p>
+
+              <div class="lg:col-span-3 lg:border-l lg:border-[var(--color-border-hairline)] lg:pl-6 space-y-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--color-brand-accent)]">
+                  Key Output
+                </p>
+                <p class="text-sm text-[var(--color-brand-primary)] leading-relaxed">
+                  {stage.deliverable}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Turnaround Times & Cross-Navigation */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24">
+    <div class="container-site space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="eyebrow-label">Delivery Windows</p>
+          <h2 class="font-display text-3xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+            Predictable timelines built for institutional calendars.
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <a
+            href="/work"
+            class="text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors"
+          >
+            Explore Our Work <span aria-hidden="true">&rarr;</span>
+          </a>
+          <span class="text-[var(--color-border-hairline)]" aria-hidden="true">|</span>
+          <a
+            href="/services"
+            class="text-[14px] font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors"
+          >
+            What We Do <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-[var(--color-border-hairline)]">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[var(--color-brand-primary)] text-white text-xs sm:text-sm">
+              <th scope="col" class="py-4 px-6 font-medium">Deliverable Type</th>
+              <th scope="col" class="py-4 px-6 font-medium">Standard Turnaround</th>
+              <th scope="col" class="py-4 px-6 font-medium">Rush Available</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-border-hairline)] text-sm">
+            {
+              TURNAROUND_TIMES.map((row) => (
+                <tr class="hover:bg-[var(--color-bg-surface)] transition-colors">
+                  <td class="py-4 px-6 font-medium text-[var(--color-brand-primary)]">
+                    {row.deliverableType}
+                  </td>
+                  <td class="py-4 px-6 font-mono tabular-nums text-[var(--color-brand-primary)] font-medium">
+                    {row.standardTurnaround}
+                  </td>
+                  <td class="py-4 px-6 text-[var(--color-brand-primary)] tabular-nums">
+                    {row.rushAvailable}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Ready to sharpen your next story?"
+    subtext="Tell us about your project, your audience, and your timeline — we will come back to you within 24 hours."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+    secondaryEmail={true}
+  />
+</BaseLayout>

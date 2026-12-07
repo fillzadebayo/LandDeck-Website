@@ -22,8 +22,8 @@ const schemas = [
 ---
 
 <BaseLayout
-  title="About LandDeck — Founded by Tope Adebayo | Abuja & Global"
-  description="LandDeck is a visual communication studio built for organisations that move policy, protect lives, and change systems. Discover our philosophy, story, and partner network."
+  title="About LandDeck — Strategic Visual Communication Studio"
+  description="LandDeck is a visual communication studio built for organisations that move policy, protect lives, and change systems. Discover our philosophy, story, work, and services."
   canonicalPath="/about"
   ogImage={STUDIO_MEDIA.collaboration}
   schemas={schemas}
@@ -44,6 +44,14 @@ const schemas = [
           with meaningful ideas. We transform complex information into clear stories that earn
           trust, sharpen understanding, and move people to act.
         </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/work" class="btn-primary">
+            Explore our work <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/services" class="btn-secondary">
+            What we do
+          </a>
+        </div>
       </div>
 
       <div class="lg:col-span-5">
@@ -253,59 +261,8 @@ const schemas = [
     </div>
   </section>
 
-  {/* Who Leads LandDeck — Tope Adebayo */}
-  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-28 border-b border-[var(--color-border-hairline)]">
-    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class="lg:col-span-5">
-        <div class="aspect-[3/4] bg-white border border-[var(--color-border-hairline)] overflow-hidden">
-          <OptimizedMedia
-            src={STUDIO_MEDIA.topePortrait}
-            alt="Portrait of Tope Adebayo, Founder & Lead Designer at LandDeck"
-            widths={[480, 960]}
-            sizes="(max-width: 1024px) 100vw, 480px"
-            class="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        <div class="space-y-1.5">
-          <p class="eyebrow-label">Leadership</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
-            Tope Adebayo
-          </h2>
-          <p class="text-sm font-medium text-[var(--color-brand-accent)]">
-            Founder &amp; Lead Designer, LandDeck
-          </p>
-        </div>
-
-        <div class="space-y-5 body-copy leading-[var(--leading-relaxed)]">
-          <p>
-            LandDeck was founded by Tope Adebayo, a design engineer and visual communication
-            specialist with a background in Computer Science and Systems Analysis. After more than
-            seven years working at the intersection of design, data, and policy, he established
-            the studio to give mission-driven institutions the strategic communication systems their
-            work deserves.
-          </p>
-          <p>
-            Across Africa, Europe, and North America, our work spans impact reports, policy decks,
-            and data visualisation systems for UNICEF, All On, AfriLabs, the International
-            Organisation for Migration, the National Primary Health Care Development Agency of
-            Nigeria, the Fund for Greater Hartford in the United States, and dozens of NGOs and
-            development partners.
-          </p>
-          <p>
-            Everything we produce is anchored in one conviction: data without clear narrative is
-            just noise, and organisations solving real problems deserve to be understood at first
-            glance.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   {/* Our Values */}
-  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
+  <section class="bg-[var(--color-bg-surface)] py-20 sm:py-24 border-b border-[var(--color-border-hairline)]">
     <div class="container-site space-y-10">
       <div class="space-y-2">
         <p class="eyebrow-label">Our Values</p>
@@ -321,7 +278,7 @@ const schemas = [
               class={`p-8 space-y-3 border ${
                 idx === 1
                   ? 'bg-[var(--color-brand-primary)] text-white border-[var(--color-brand-primary)]'
-                  : 'bg-[var(--color-bg-surface)] text-[var(--color-brand-primary)] border-[var(--color-border-hairline)]'
+                  : 'bg-white text-[var(--color-brand-primary)] border-[var(--color-border-hairline)]'
               }`}
             >
               <p
@@ -342,6 +299,51 @@ const schemas = [
             </div>
           ))
         }
+      </div>
+
+      {/* Explore Work & What We Do Strip */}
+      <div class="pt-6 border-t border-[var(--color-border-hairline)] grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a
+          href="/work"
+          class="group bg-white border border-[var(--color-border-hairline)] p-7 sm:p-8 flex items-center justify-between gap-6 hover:bg-[var(--color-bg-hover)] hover:border-[var(--color-brand-secondary)] transition-colors"
+        >
+          <div class="space-y-1.5">
+            <p class="eyebrow-label">Our Work</p>
+            <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] group-hover:underline decoration-[var(--color-brand-primary)] underline-offset-4">
+              Explore selected case studies
+            </h3>
+            <p class="text-sm text-[var(--color-brand-primary)]">
+              Impact reports, policy briefs, and visual systems built across sectors.
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            class="text-xl text-[var(--color-brand-secondary)] group-hover:text-[var(--color-brand-primary)] transition-colors shrink-0"
+          >
+            &rarr;
+          </span>
+        </a>
+
+        <a
+          href="/services"
+          class="group bg-white border border-[var(--color-border-hairline)] p-7 sm:p-8 flex items-center justify-between gap-6 hover:bg-[var(--color-bg-hover)] hover:border-[var(--color-brand-secondary)] transition-colors"
+        >
+          <div class="space-y-1.5">
+            <p class="eyebrow-label">What We Do</p>
+            <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)] group-hover:underline decoration-[var(--color-brand-primary)] underline-offset-4">
+              See our services &amp; formats
+            </h3>
+            <p class="text-sm text-[var(--color-brand-primary)]">
+              Reports, policy decks, data visualisations, infographics, and campaign visuals.
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            class="text-xl text-[var(--color-brand-secondary)] group-hover:text-[var(--color-brand-primary)] transition-colors shrink-0"
+          >
+            &rarr;
+          </span>
+        </a>
       </div>
     </div>
   </section>
