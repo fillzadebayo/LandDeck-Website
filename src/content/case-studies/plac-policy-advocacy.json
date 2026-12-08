@@ -26,22 +26,64 @@
   ],
   "editorialBlocks": [
     {
+      "type": "image-full",
+      "src": "/assets/aistudio/PlAC5_6871ca69.png",
+      "alt": "Desktop view of the PLAC Special Seats Bill interactive microsite asking What is the Special Seats Bill?",
+      "caption": "Editorial web architecture built with PLAC and EU support to introduce Nigeria’s Special Seats Bill clearly."
+    },
+    {
       "type": "callout",
       "eyebrow": "Accessible democracy",
-      "statement": "Turning constitutional amendment language into a public story people can actually share.",
-      "body": "When legislative advocacy stays locked inside legal briefs, public momentum stalls. For PLAC’s work on women’s legislative representation and the Special Seats Bill, we paired crisp web explainers with shareable social data cards."
+      "statement": "Turning constitutional amendment language into a public story citizens can actually share.",
+      "body": "When legislative advocacy stays locked inside legal briefs, public momentum stalls. For PLAC’s campaign on women’s legislative representation, we designed an interactive web experience, data stories, and social motion explainers."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/PLC1_76f317f2.jpg",
+          "alt": "Interactive Senate women representation timeline from 1999 to 2023 displayed on laptop",
+          "caption": "Historical timeline tracing women’s Senate representation from 1999 to 2023."
+        },
+        {
+          "src": "/assets/aistudio/PlAC1_1b040349.png",
+          "alt": "Mobile smartphone view of What is the Special Seats Bill? legislative explainer page",
+          "caption": "Mobile-first reading experience built for social sharing across WhatsApp and Instagram."
+        }
+      ]
     },
     {
       "type": "image-full",
-      "src": "/assets/aistudio/Plac_18241354.jpg",
-      "alt": "PLAC legislative advocacy campaign and motion-ready visual storytelling suite",
-      "caption": "Multi-format digital advocacy visuals designed for mobile-first public engagement."
+      "src": "/assets/aistudio/PLC2_82a561c1.jpg",
+      "alt": "Three animated explainer video frames comparing Kenya’s 47 reserved seats and detailing Nigeria’s Special Seats Bill",
+      "caption": "Short-form animated video explainers answering common public questions around reserved legislative seats."
     },
     {
       "type": "callout",
       "eyebrow": "Built for engagement",
-      "statement": "Every chart and digital frame was engineered to clarify what representation looks like across national and state assemblies.",
-      "body": "Combined web modules, explainer graphics, and motion assets anchored civic conversations around verifiable assembly statistics."
+      "statement": "Every chart and interactive frame clarified what equal representation looks like across national and state assemblies.",
+      "body": "Side-by-side seat breakdowns, dot-matrix national maps, and comparative African case studies anchored civic debates in verifiable numbers."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/PlAC_25842025.png",
+          "alt": "Tablet display showing Nigeria dot map and +37 additional House and Senate seats infographic",
+          "caption": "National Assembly seat allocation breakdown (+37 House, +37 Senate)."
+        },
+        {
+          "src": "/assets/aistudio/PlAC2_e7078cc3.png",
+          "alt": "Tablet view explaining the creation of 3 State House of Assembly seats per State for women",
+          "caption": "Sub-national explainer visualising three additional State House seats per state."
+        }
+      ]
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/4_3d3aeed4.png",
+      "alt": "Full responsive page system overview including Senate timeline, barriers, What Critics Say vs. The Facts cards, and mobile layout",
+      "caption": "End-to-end responsive design system—from myth-busting flip cards to regional inspiration maps."
     }
   ]
 }

@@ -31,24 +31,15 @@
       "body": "High-level policy convenings require speed and visual discipline across dozens of deliverables. Working alongside InsightOut, we built a modular event design system ready for rapid speaker rollouts and venue production."
     },
     {
-      "type": "image-pair",
-      "images": [
-        {
-          "src": "/src/assets/images/work_snapshot_pitch_workshop_1796638786915.jpg",
-          "alt": "Programme booklet and briefing collateral planning",
-          "caption": "Delegate briefing materials and printed dialogue programmes."
-        },
-        {
-          "src": "/src/assets/images/editorial_report_craft_1796637780057.jpg",
-          "alt": "Print proofing and editorial layout refinement",
-          "caption": "Typography and print production proofing for physical touchpoints."
-        }
-      ]
+      "type": "image-full",
+      "src": "/assets/aistudio/AAD1_a69a33d5.jpg",
+      "alt": "Three standing roll-up banners for Africa Agriculture Dialogue 2025 highlighting Unlocking Finance for Agricultural Transformation in Africa",
+      "caption": "Modular venue pull-up banner suite uniting continental map photography with bold geometric event graphics."
     },
     {
       "type": "callout",
       "eyebrow": "End-to-end delivery",
-      "statement": "Consistent visual authority across social promotion, digital passes, and physical event spaces."
+      "statement": "Consistent visual authority across social promotion, stage backdrops, and physical event spaces."
     }
   ]
 }

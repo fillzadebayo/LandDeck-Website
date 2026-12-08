@@ -10,7 +10,8 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/blog') && !page.includes('/process'),
+      filter: (page) =>
+        !page.includes('/blog') && !page.includes('/process') && !page.includes('/services'),
     }),
   ],
   redirects: {
@@ -21,6 +22,10 @@ export default defineConfig({
     '/process': {
       status: 301,
       destination: '/approach',
+    },
+    '/services': {
+      status: 301,
+      destination: '/what-we-do',
     },
   },
   server: {

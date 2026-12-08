@@ -20,11 +20,11 @@ export const SITE_CONFIG = {
   defaultDescription:
     'LandDeck partners with NGOs, policy organisations, and international development bodies to design impact reports, policy decks, and data visuals that get read — and acted on.',
   defaultOgImage: '/assets/aistudio/LandDeck_438ac45f.jpg',
-  email: 'temitopeadebayo751@yahoo.com',
+  email: 'info@withlanddeck.com',
   phone: '+234 8160894126',
   phoneHref: 'tel:+2348160894126',
-  location: 'Abuja, Nigeria',
-  locationSummary: 'Abuja, Nigeria — working with clients globally.',
+  location: 'Globally effective',
+  locationSummary: 'Globally effective',
   responseTime: 'We respond within 24 hours on business days.',
   founder: 'Tope Adebayo',
   social: {
@@ -39,7 +39,7 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Work', path: '/work' },
-  { label: 'Services', path: '/services' },
+  { label: 'What We Do', path: '/what-we-do' },
   { label: 'About', path: '/about' },
   { label: 'Approach', path: '/approach' },
   { label: 'Insights', path: '/insights' },
@@ -48,7 +48,7 @@ export const NAV_LINKS: NavLink[] = [
 export const FOOTER_NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '/' },
   { label: 'Work', path: '/work' },
-  { label: 'Services', path: '/services' },
+  { label: 'What We Do', path: '/what-we-do' },
   { label: 'Industries', path: '/industries' },
   { label: 'About', path: '/about' },
   { label: 'Approach', path: '/approach' },

@@ -15,42 +15,90 @@
   "sector": "Continental Energy Policy & Research",
   "visualType": "afrec-energy",
   "thumbnailSrc": "/assets/aistudio/frican_engery_council_de3a70cc.jpg",
-  "heroImage": "/assets/aistudio/frican_engery_council_de3a70cc.jpg",
-  "heroAlt": "African Energy Commission flagship energy publications and continental data visualisations",
-  "heroLead": "Structuring continental energy statistics and policy research into authoritative publications built for ministers, utilities, and multilateral partners.",
+  "heroImage": "/assets/aistudio/AEC3_4d4f4af0.jpg",
+  "heroAlt": "African Energy Council Mastering Sustainability & ESG Strategy publication spread and cover",
+  "heroLead": "Structuring continental energy statistics, hydrogen research, and executive ESG briefings into authoritative publications built for industry leaders and policymakers.",
   "shortSummary": "Structured publications and data visualisation for continental energy research.",
   "deliverables": [
     "Technical Research Publications",
-    "Continental Energy Data Visualisation",
+    "Executive ESG & Training Prospectus",
     "Public-Facing Editorial Templates"
   ],
   "editorialBlocks": [
     {
       "type": "callout",
       "eyebrow": "Research to readability",
-      "statement": "Making continental energy data navigable without diluting technical rigour.",
-      "body": "Technical energy bodies produce vital continent-wide datasets that frequently lose momentum inside dense tables. We created clear typographic hierarchies and custom chart modules tailored for rapid ministerial briefing."
+      "statement": "Making continental energy data and ESG strategy navigable without diluting technical rigour.",
+      "body": "Technical energy bodies produce vital policy briefs and executive programmes that frequently lose momentum inside dense copy. We built clear typographic hierarchies, structured tables, and visual frameworks tailored for rapid executive reading."
     },
     {
       "type": "image-pair",
       "images": [
         {
-          "src": "/src/assets/images/studio_collaboration_human_1796637778526.jpg",
-          "alt": "Editorial publication review session",
-          "caption": "Multi-page research structure and grid calibration."
+          "src": "/assets/aistudio/AEC1_ecf7b168.jpg",
+          "alt": "Open AEC publication spread presenting programme Overview and Benefits and Career Impact",
+          "caption": "Overview and Benefits & Career Impact editorial spread architecture."
         },
         {
-          "src": "/src/assets/images/work_snapshot_data_viz_1796638787065.jpg",
-          "alt": "Regional energy data mapping and statistical review",
-          "caption": "Custom regional chart and energy corridor visualisations."
+          "src": "/assets/aistudio/AEC2_e413693c.jpg",
+          "alt": "Printed AEC spread detailing face-to-face learning format, certification, and participant profiles",
+          "caption": "Participant criteria, learning format, and certificate overview."
         }
       ]
     },
     {
+      "type": "image-full",
+      "src": "/assets/aistudio/AEC4_0b5af69e.jpg",
+      "alt": "Wraparound cover mockup of Mastering Sustainability & ESG Strategy showing UK, Qatar, and Nigeria offices",
+      "caption": "Full wraparound brochure cover connecting offices across the UK, Qatar, and Nigeria."
+    },
+    {
       "type": "callout",
-      "eyebrow": "Consistent architecture",
-      "statement": "A reusable publication system built for ongoing continental reports.",
-      "body": "Structured editorial templates enabled internal research teams to carry a unified visual standard across successive statistical bulletins and policy briefings."
+      "eyebrow": "Flagship policy reports",
+      "statement": "Dedicated cover systems and technical spreads for Africa’s hydrogen and critical minerals transition.",
+      "body": "From clean hydrogen roadmaps in Nigeria to electric vehicle supply-chain briefings, each publication carried an unmistakable continental editorial identity."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/AEC6_710d5b86.jpg",
+          "alt": "Stacked printed reports titled Making Hydrogen Happen in Nigeria: Opportunities, Levers and Barriers",
+          "caption": "Making Hydrogen Happen in Nigeria flagship policy brief cover."
+        },
+        {
+          "src": "/assets/aistudio/AEC7_7fccc87f.jpg",
+          "alt": "Stacked printed reports titled Africa’s Critical Minerals and The Global Electric Vehicle (EV) Market",
+          "caption": "Critical Minerals & Global EV Market research publication series."
+        }
+      ]
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/AEC5_8a6046d0.jpg",
+      "alt": "AEPC corporate capability spread detailing Introduction and Carbon Capture, Utilisation & Storage services",
+      "caption": "AEPC corporate capability spread highlighting CCUS advisory and technical consulting."
+    },
+    {
+      "type": "image-pair",
+      "images": [
+        {
+          "src": "/assets/aistudio/AEC8_f1c7e2bf.jpg",
+          "alt": "AEPC Consultation and Our Impact brochure spread alongside circular energy cover",
+          "caption": "Consultation and impact narrative paired with custom cover geometry."
+        },
+        {
+          "src": "/assets/aistudio/AEC9_9ff04f6d.jpg",
+          "alt": "Capability booklet spread covering Hydrogen Innovation, Connecting Decision Makers, and Sustainability Approach",
+          "caption": "Five-pillar sustainability roadmap and thematic capability grids."
+        }
+      ]
+    },
+    {
+      "type": "image-full",
+      "src": "/assets/aistudio/AEC10_cd74c2b2.jpg",
+      "alt": "Dual printed sheets titled Accelerating Africa’s Just Energy Transition showcasing seven service pillars",
+      "caption": "Executive capability profile presenting seven core energy transition service lines."
     }
   ]
 }

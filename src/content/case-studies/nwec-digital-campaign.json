@@ -14,8 +14,8 @@
   "sector": "Renewable Wind Energy",
   "visualType": "nwec-wind",
   "thumbnailSrc": "/assets/aistudio/NWEC_654effae.jpg",
-  "heroImage": "/assets/aistudio/NWEC_654effae.jpg",
-  "heroAlt": "Nigerian Wind Energy Council refreshed digital experience and 30 Days of Wind campaign",
+  "heroImage": "/assets/aistudio/a45ce5cd-ff0b-4624-a80d-e6a0e6dacce0_928b1ffc.png",
+  "heroAlt": "Nigerian Wind Energy Council desktop homepage reading Empowering Nigeria’s Future Through Wind Energy with 0.8 GW by 2030 stat card",
   "heroLead": "Bringing Nigeria’s wind energy conversation online through a refreshed digital presence and a 30-day multi-channel education campaign.",
   "shortSummary": "Digital experience and 30 Days of Wind campaign across web, social, and short-form video.",
   "deliverables": [
@@ -26,9 +26,9 @@
   "editorialBlocks": [
     {
       "type": "image-full",
-      "src": "/assets/media/landdeck-showcase.mp4",
-      "alt": "Animated showcase of the Nigerian Wind Energy Council web experience across desktop and mobile",
-      "caption": "Responsive digital flagship built to establish institutional credibility and sector visibility."
+      "src": "/assets/aistudio/NWEC_5f965dfa.png",
+      "alt": "Multi-device laptop and mobile showcase of NWEC wind energy platform highlighting 10.2 MW installed capacity and 25 GW national target",
+      "caption": "Responsive desktop and mobile architecture presenting capacity targets, GWEC workshop initiatives, and sector metrics."
     },
     {
       "type": "callout",
@@ -38,9 +38,9 @@
     },
     {
       "type": "image-full",
-      "src": "/src/assets/images/work_snapshot_campaign_shoot_1796638787344.jpg",
-      "alt": "Clean energy campaign visual review in studio",
-      "caption": "Multi-channel clean energy campaign visual coordination."
+      "src": "/assets/media/landdeck-showcase.mp4",
+      "alt": "Animated showcase of the Nigerian Wind Energy Council web experience across desktop and mobile",
+      "caption": "Interactive motion walkthrough of the refreshed digital flagship built for institutional credibility."
     }
   ]
 }

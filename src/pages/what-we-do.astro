@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptimizedMedia from '../components/ui/OptimizedMedia.astro';
+import BottomCta from '../components/global/BottomCta.astro';
+import {
+  KEY_DELIVERABLE_FILTERS,
+  SERVICES_DATA,
+} from '../data/services';
+import { STUDIO_MEDIA } from '../utils/media';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schemas = [
+  buildBreadcrumbSchema(
+    [
+      { name: 'Home', path: '/' },
+      { name: 'What We Do', path: '/what-we-do' },
+    ],
+    Astro.site
+  ),
+];
+---
+
+<BaseLayout
+  title="What We Do — Impact Reports, Policy Decks & Data Visualisation | LandDeck"
+  description="Explore what LandDeck delivers across impact reports, policy decks, data visualisation, infographics, pitch decks, brochures, and campaign visuals."
+  canonicalPath="/what-we-do"
+  ogImage={STUDIO_MEDIA.collaboration}
+  schemas={schemas}
+>
+  {/* 1. Editorial Hero Intro */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="eyebrow-label">What We Do</p>
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[var(--tracking-display)] leading-[var(--leading-display)] text-[var(--color-brand-primary)]"
+          style="text-wrap: balance;"
+        >
+          Design that communicates what research alone cannot.
+        </h1>
+        <p class="body-copy leading-relaxed max-w-2xl">
+          We partner with NGOs, policy bodies, energy institutions, and mission-driven teams to
+          turn dense evidence into clear visual work—across flagship reports, briefings, data
+          maps, brochures, and multi-channel campaigns.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/contact" class="btn-primary">
+            Start a Project <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/work" class="btn-secondary">
+            See our work
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="aspect-[16/10] bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden">
+          <OptimizedMedia
+            src={STUDIO_MEDIA.collaboration}
+            alt="Strategists reviewing printed impact reports and editorial proofs together at LandDeck"
+            eager={true}
+            highPriority={true}
+            widths={[480, 880]}
+            sizes="(max-width: 1024px) 100vw, 560px"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. What We Deliver — Clean Filterable Tag Strip Matching Homepage Industry Style */}
+  <section class="bg-[var(--color-bg-primary)] pt-16 sm:pt-20 pb-12 border-b border-[var(--color-border-hairline)]">
+    <div class="container-site space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="eyebrow-label">What We Deliver</p>
+          <h2
+            class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]"
+            style="text-wrap: balance;"
+          >
+            Built around the formats institutions actually rely on.
+          </h2>
+        </div>
+        <p class="body-copy leading-relaxed max-w-md">
+          Select any deliverable below to filter our core disciplines, or browse everything we
+          build.
+        </p>
+      </div>
+
+      <div class="border-t border-[var(--color-border-hairline)] pt-6">
+        <div
+          id="deliverables-filter-tabs"
+          class="flex flex-wrap items-center gap-2.5"
+          role="tablist"
+          aria-label="Filter disciplines by deliverable"
+        >
+          {
+            KEY_DELIVERABLE_FILTERS.map((label, idx) => {
+              const isActive = idx === 0;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  data-deliverable-filter={label}
+                  aria-selected={isActive ? 'true' : 'false'}
+                  class={`px-4 py-1.5 text-[13px] font-light tracking-[-0.04em] rounded-full border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive
+                      ? 'bg-[var(--color-brand-primary)] text-white border-[var(--color-brand-primary)]'
+                      : 'bg-white text-[var(--color-brand-primary)] border-[#2E1B4E]/35 hover:border-[var(--color-brand-primary)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Expanded Service Categories with Humans & Work Proof */}
+  <section class="bg-[var(--color-bg-primary)]">
+    <div id="service-disciplines-list">
+      {
+        SERVICES_DATA.map((service, idx) => (
+          <article
+            id={service.id}
+            data-service-block
+            data-deliverables={service.deliverableTags.join('|')}
+            class={`scroll-mt-24 py-16 sm:py-24 border-b border-[var(--color-border-hairline)] ${
+              idx % 2 === 0 ? 'bg-[var(--color-bg-surface)]' : 'bg-[var(--color-bg-primary)]'
+            }`}
+          >
+            <div class="container-site grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Narrative & Scope Details */}
+              <div class={`lg:col-span-6 space-y-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div class="space-y-3">
+                  <p class="eyebrow-label">{service.title}</p>
+                  <h3
+                    class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] leading-[1.08] text-[var(--color-brand-primary)]"
+                    style="text-wrap: balance;"
+                  >
+                    {service.tagline}
+                  </h3>
+                </div>
+
+                <div class="space-y-4 body-copy leading-[var(--leading-relaxed)]">
+                  <p>{service.description}</p>
+                  <p>{service.expandedContext}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-[var(--color-border-hairline)]">
+                  <div class="space-y-3">
+                    <h4 class="font-display text-sm font-semibold tracking-[var(--tracking-ui)] text-[var(--color-brand-primary)]">
+                      What&apos;s included
+                    </h4>
+                    <ul class="space-y-2 text-sm text-[var(--color-brand-primary)]">
+                      {service.whatsIncluded.map((item) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="text-[var(--color-brand-accent)] font-bold" aria-hidden="true">
+                            &mdash;
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="space-y-3">
+                    <h4 class="font-display text-sm font-semibold tracking-[var(--tracking-ui)] text-[var(--color-brand-primary)]">
+                      Ideal for
+                    </h4>
+                    <ul class="space-y-2 text-sm text-[var(--color-brand-primary)]">
+                      {service.idealFor.map((item) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="text-[var(--color-brand-secondary)] font-bold" aria-hidden="true">
+                            &middot;
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="pt-5 border-t border-[var(--color-border-hairline)] space-y-3">
+                  <h4 class="font-display text-sm font-semibold tracking-[var(--tracking-ui)] text-[var(--color-brand-primary)]">
+                    What teams walk away with
+                  </h4>
+                  <ul class="space-y-1.5 text-sm font-light text-[var(--color-brand-primary)]">
+                    {service.outcomes.map((outcome) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="text-[var(--color-brand-secondary)]" aria-hidden="true">&bull;</span>
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="pt-5 border-t border-[var(--color-border-hairline)] flex flex-wrap items-center justify-between gap-4">
+                  <a
+                    href={`/work/${service.caseStudySlug}`}
+                    class="inline-flex items-center gap-1.5 text-sm font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] underline decoration-[var(--color-border-hairline)] hover:decoration-[var(--color-brand-primary)] underline-offset-4 transition-colors"
+                  >
+                    See example: {service.caseStudyLabel} <span aria-hidden="true">&rarr;</span>
+                  </a>
+
+                  <a
+                    href="/contact"
+                    class="inline-flex items-center gap-1.5 text-sm font-medium tracking-[var(--tracking-ui)] text-[var(--color-brand-secondary)] hover:text-[var(--color-brand-primary)] transition-colors whitespace-nowrap"
+                  >
+                    Start a similar brief <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Paired Work Proof + Human / Studio Visuals */}
+              <div class={`lg:col-span-6 space-y-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                {service.showcaseImages.map((img, imgIdx) => (
+                  <figure class="space-y-2.5">
+                    <div
+                      class={`${
+                        imgIdx === 0 ? 'aspect-[16/10]' : 'aspect-[16/9]'
+                      } bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] overflow-hidden`}
+                    >
+                      <OptimizedMedia
+                        src={img.src}
+                        alt={img.alt}
+                        widths={[480, 880]}
+                        sizes="(max-width: 1024px) 100vw, 620px"
+                        class="w-full h-full object-cover object-center block"
+                      />
+                    </div>
+                    <figcaption class="text-[13px] font-light tracking-[-0.03em] text-[#2E1B4E]/80">
+                      {img.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* 4. Engagement Models (No Pricing Listed) */}
+  <section class="bg-[var(--color-bg-primary)] py-20 sm:py-24">
+    <div class="container-site space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <p class="eyebrow-label">How We Engage</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-[var(--tracking-display)] text-[var(--color-brand-primary)]">
+            Flexible models built around delivery cycles.
+          </h2>
+        </div>
+
+        <a
+          href="/approach"
+          class="text-sm font-medium tracking-[var(--tracking-ui)] text-[var(--color-text-link)] hover:text-[var(--color-text-link-hover)] transition-colors whitespace-nowrap shrink-0"
+        >
+          Read our approach <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-8 space-y-3">
+          <h3 class="font-display text-lg font-semibold text-[var(--color-brand-primary)]">
+            Project-based engagements
+          </h3>
+          <p class="body-copy leading-relaxed">
+            Built around a single high-stakes deliverable—whether an annual impact report, a
+            ministerial policy deck, a multi-state brief series, or a summit identity.
+          </p>
+        </div>
+
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border-hairline)] p-8 space-y-3">
+          <h3 class="font-display text-lg font-semibold text-[var(--color-brand-primary)]">
+            Ongoing retainer partnerships
+          </h3>
+          <p class="body-copy leading-relaxed">
+            Work with LandDeck as an extended visual communication partner across quarterly
+            publications, donor briefings, research launches, and campaigns.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium bg-[var(--color-brand-primary)] text-white rounded-[var(--radius-button)] hover:bg-[var(--color-brand-secondary)] transition-colors whitespace-nowrap shrink-0"
+        >
+          Ready to get started? Start a Project <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <BottomCta
+    headline="Your next report deserves to be read."
+    subtext="Tell us about your deliverable, audience, and timeline — we will propose the clearest structure."
+    ctaLabel="Start a Project"
+    ctaTo="/contact"
+    secondaryEmail={true}
+  />
+</BaseLayout>
+
+<script>
+  const filterRoot = document.getElementById('deliverables-filter-tabs');
+  const listRoot = document.getElementById('service-disciplines-list');
+
+  if (filterRoot && listRoot) {
+    const tabs = Array.from(
+      filterRoot.querySelectorAll<HTMLButtonElement>('[data-deliverable-filter]')
+    );
+    const blocks = Array.from(
+      listRoot.querySelectorAll<HTMLElement>('[data-service-block]')
+    );
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.deliverableFilter || 'All';
+
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.classList.toggle('bg-[var(--color-brand-primary)]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-[var(--color-brand-primary)]', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-[var(--color-brand-primary)]', !active);
+          btn.classList.toggle('border-[#2E1B4E]/35', !active);
+        });
+
+        blocks.forEach((block) => {
+          const tags = (block.dataset.deliverables || '').split('|');
+          const visible = selected === 'All' || tags.includes(selected);
+          block.hidden = !visible;
+        });
+      });
+    });
+  }
+</script>

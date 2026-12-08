@@ -36,12 +36,7 @@ export function buildOrganizationSchema(site?: URL, logoPath: string = SITE_CONF
       name: SITE_CONFIG.founder,
       jobTitle: 'Founder & Lead Designer',
     },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Abuja',
-      addressCountry: 'NG',
-    },
-    areaServed: ['Africa', 'Europe', 'North America', 'Global'],
+    areaServed: ['Global', 'Africa', 'Europe', 'North America'],
     sameAs: [SITE_CONFIG.social.linkedin, SITE_CONFIG.social.instagram],
   };
 }
