@@ -34,7 +34,7 @@ Production static website for **LandDeck** (`withlanddeck.com`), built with **As
     ├── content.config.ts      # Content collection schemas
     ├── data/                  # Structured copy modules (services, industries, process, about, testimonials)
     ├── layouts/               # BaseLayout.astro
-    ├── pages/                 # File-based routes (/, /work, /work/[slug], /services, /industries, /about, /process, /insights, /insights/[slug], /contact, /404, /robots.txt)
+    └── pages/                 # File-based routes (/, /work, /work/[slug], /what-we-do, /industries, /about, /approach, /insights, /insights/[slug], /contact, /404, /robots.txt)
     ├── styles/
     │   ├── tokens.css         # Centralised CSS design tokens
     │   └── global.css         # Font imports, base typography, utilities, reduced-motion rules
@@ -81,9 +81,9 @@ Static production output is written to `dist/`, including `/sitemap-index.xml`, 
 
 ## Deploying to GitHub Pages & Custom Domain (`withlanddeck.com`)
 
-1. Push to the `main` branch — `.github/workflows/deploy.yml` runs `npm ci`, `npm run lint`, and `npm run build`, then publishes `./dist` via GitHub Actions (`actions/deploy-pages@v4`).
-2. In GitHub **Settings -> Pages**, set **Source** to **GitHub Actions**.
-3. `public/CNAME` is set to `withlanddeck.com`. Configure DNS records at your registrar (`A` records pointing to GitHub Pages IPs `185.199.108–111.153` or `CNAME` for `www`), then enable **Enforce HTTPS** in GitHub Pages settings.
+1. Push changes to the `main` branch — `.github/workflows/deploy.yml` uses the official `withastro/action@v6` and `actions/deploy-pages@v4` workflow to install dependencies via `package-lock.json`, build `dist/`, and publish to GitHub Pages automatically.
+2. Ensure no legacy branch-deploy, Jekyll (`jekyll-gh-pages.yml`), or `Create CNAME` / `Delete CNAME` workflows remain in `.github/workflows/` on GitHub.
+3. In GitHub **Settings -> Pages**, set **Source** to **GitHub Actions** and confirm Custom domain is set to `withlanddeck.com` with **Enforce HTTPS** enabled. `public/CNAME` (`withlanddeck.com`) and `public/.nojekyll` are automatically copied into `dist/`.
 
 ## Maintaining Content
 
